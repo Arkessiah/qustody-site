@@ -1,12 +1,16 @@
 // Forwards the wallet's {func, auth} to OpenZeppelin Channels, adding the API key, which
 // stays on the server. Channels pays fees from a quota tied to that key, so this endpoint
-// only relays the calls the wallet makes: deploying an account through our factory and
-// transferring XLM or USDC. Anything else is refused before it reaches Channels.
-import { Address, Asset, Networks, xdr } from '@stellar/stellar-sdk';
+// only relays the calls the wallet makes: deploying an account through our factory,
+// transferring XLM or USDC, and rotating the key of a Qustody account (checked on-chain to
+// run our account code). Anything else is refused before it reaches Channels.
+import { Address, Asset, Networks, hash, rpc, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
-const FACTORY_ID = 'CBRHYWZG5ZVTT6DF6HLFLBZKYZN6W2JKBA4WSDT7X3LVMASJ47MKK673';
+const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
+const FACTORY_ID = 'CCOEE62UULF5DHNI5T7A6IVW3PLMEZAM2BCIOGHWGAFGSQJMM3GZUX2J';
+/** Wasm the factory deploys; only contracts running it may have rotate_key relayed. */
+const ACCOUNT_WASM = 'd0cdec384c8362c4191fc1219c00c7b62887836d1df525fdc6a927c1f992e781';
 const XLM_SAC = Asset.native().contractId(Networks.TESTNET);
 const USDC_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA'; // Circle testnet USDC
 const ALLOWED: Record<string, string> = { [FACTORY_ID]: 'deploy', [XLM_SAC]: 'transfer', [USDC_SAC]: 'transfer' };
@@ -34,7 +38,7 @@ function refuse(status: number, error: string, headers?: HeadersInit) {
 }
 
 /** Whether `func` invokes one of the calls we relay. */
-function allowedCall(funcB64: string): boolean {
+async function allowedCall(funcB64: string): Promise<boolean> {
   let fn: xdr.HostFunction;
   try {
     fn = xdr.HostFunction.fromXdr(funcB64, 'base64');
@@ -44,7 +48,15 @@ function allowedCall(funcB64: string): boolean {
   const invoke = (fn as unknown as { invokeContract?: { contractAddress: xdr.ScAddress; functionName: unknown } }).invokeContract;
   if (!invoke) return false;
   const contract = Address.fromScAddress(invoke.contractAddress).toString();
-  return ALLOWED[contract] === String(invoke.functionName);
+  const name = String(invoke.functionName);
+  if (ALLOWED[contract] === name) return true;
+  if (name !== 'rotate_key') return false;
+  try {
+    const wasm = await new rpc.Server(RPC_URL).getContractWasmByContractId(contract);
+    return Buffer.from(hash(wasm)).toString('hex') === ACCOUNT_WASM;
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -69,7 +81,7 @@ export async function POST(req: NextRequest) {
   const { func, auth } = body.params ?? {};
   const authOk = Array.isArray(auth) && auth.length <= MAX_AUTH_ENTRIES && auth.every((a) => typeof a === 'string');
   if (typeof func !== 'string' || !authOk) return refuse(400, 'expected params.func and params.auth');
-  if (!allowedCall(func)) return refuse(403, 'call not relayed');
+  if (!(await allowedCall(func))) return refuse(403, 'call not relayed');
 
   const upstream = await fetch(CHANNELS_URL, {
     method: 'POST',
