@@ -6,7 +6,7 @@ import { Rosette } from '@/components/Rosette';
 import { SiteChrome } from '@/components/SiteChrome';
 import { StepSpy } from '@/components/StepSpy';
 import { tip } from '@/components/tip';
-import { AUTHOR_GITHUB, CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
+import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
 
@@ -265,7 +265,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             <p className="credits-idea">
               {c.credits.idea} (<a href={AUTHOR_GITHUB}>Arkessiah</a>)
             </p>
-            <p className="note">{c.credits.role}</p>
+            <p className="note">
+              {c.credits.roleBefore}
+              <a href={AVOCATE_URL}>Avocate</a>
+              {c.credits.roleAfter}
+            </p>
           </div>
         </section>
       </main>

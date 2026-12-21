@@ -24,6 +24,7 @@ export const PROOF = {
 };
 
 export const PAID_API = '/api/paid/pq-brief';
+export const AVOCATE_URL = 'https://avocate.io';
 export const AUTHOR_GITHUB = 'https://github.com/Arkessiah';
 export const HACKATHON_URL = 'https://dorahacks.io/hackathon/stellar-hacks-full-orbit';
 
@@ -57,7 +58,7 @@ export interface Content {
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
   footer: { license: string; code: string };
-  credits: { kicker: string; hackathon: string; imageAlt: string; idea: string; role: string };
+  credits: { kicker: string; hackathon: string; imageAlt: string; idea: string; roleBefore: string; roleAfter: string };
   ui: {
     tour: { open: string; next: string; back: string; skip: string; finish: string };
     tourSteps: Record<'hero' | 'how' | 'proof' | 'agents' | 'open', { title: string; body: string }>;
@@ -252,7 +253,8 @@ const en: Content = {
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, the 2026 Year in Review Hackathon',
     idea: 'An original idea by Antonio Maroto',
-    role: 'CTO of the Avocate project',
+    roleBefore: 'CTO of the ',
+    roleAfter: ' project',
   },
   footer: {
     license: 'Apache-2.0',
@@ -469,7 +471,8 @@ const es: Content = {
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, el hackathon del resumen de 2026',
     idea: 'Una idea original de Antonio Maroto',
-    role: 'CTO del proyecto Avocate',
+    roleBefore: 'CTO del proyecto ',
+    roleAfter: '',
   },
   footer: {
     license: 'Apache-2.0',
