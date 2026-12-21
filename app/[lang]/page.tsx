@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { PlugDemo } from '@/components/PlugDemo';
@@ -5,7 +6,7 @@ import { Rosette } from '@/components/Rosette';
 import { SiteChrome } from '@/components/SiteChrome';
 import { StepSpy } from '@/components/StepSpy';
 import { tip } from '@/components/tip';
-import { CONTENT, EXPLORER, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
+import { CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
 
@@ -251,6 +252,20 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             {c.hero.cta}
           </a>
         </div>
+
+        <section className="band credits" aria-labelledby="credits-title">
+          <a className="credits-banner" href={HACKATHON_URL}>
+            <Image src="/full-orbit.jpg" alt={c.credits.imageAlt} width={1200} height={600} sizes="(max-width: 860px) 100vw, 560px" />
+          </a>
+          <div className="credits-text">
+            <p className="kicker">{c.credits.kicker}</p>
+            <h2 id="credits-title">
+              <a href={HACKATHON_URL}>{c.credits.hackathon}</a>
+            </h2>
+            <p className="credits-idea">{c.credits.idea}</p>
+            <p className="note">{c.credits.role}</p>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">

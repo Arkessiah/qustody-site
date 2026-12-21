@@ -24,6 +24,7 @@ export const PROOF = {
 };
 
 export const PAID_API = '/api/paid/pq-brief';
+export const HACKATHON_URL = 'https://dorahacks.io/hackathon/stellar-hacks-full-orbit';
 
 interface Step {
   n: string;
@@ -55,6 +56,7 @@ export interface Content {
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
   footer: { built: string; license: string; code: string };
+  credits: { kicker: string; hackathon: string; imageAlt: string; idea: string; role: string };
   ui: {
     tour: { open: string; next: string; back: string; skip: string; finish: string };
     tourSteps: Record<'hero' | 'how' | 'proof' | 'agents' | 'open', { title: string; body: string }>;
@@ -243,6 +245,13 @@ const en: Content = {
         a: 'Not yet. The ML-DSA host functions are on mainnet since Protocol 30, but the contracts need an audit and the wallet needs a production relayer first.',
       },
     ],
+  },
+  credits: {
+    kicker: 'Built for',
+    hackathon: 'Stellar Hacks: Full Orbit',
+    imageAlt: 'Stellar Hacks: Full Orbit, the 2026 Year in Review Hackathon',
+    idea: 'An original idea by Antonio Maroto (Arkessiah)',
+    role: 'CTO of the Avocate project',
   },
   footer: {
     built: 'Built for Stellar Hacks: Full Orbit, December 2026.',
@@ -454,6 +463,13 @@ const es: Content = {
         a: 'Todavía no. Las funciones ML-DSA están en mainnet desde el Protocolo 30, pero antes los contratos necesitan una auditoría y la wallet un relayer de producción.',
       },
     ],
+  },
+  credits: {
+    kicker: 'Hecho para',
+    hackathon: 'Stellar Hacks: Full Orbit',
+    imageAlt: 'Stellar Hacks: Full Orbit, el hackathon del resumen de 2026',
+    idea: 'Una idea original de Antonio Maroto (Arkessiah)',
+    role: 'CTO del proyecto Avocate',
   },
   footer: {
     built: 'Hecho para Stellar Hacks: Full Orbit, diciembre de 2026.',

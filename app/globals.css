@@ -1059,3 +1059,39 @@ button.btn.primary {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* Credits: the hackathon's banner on the left, authorship on the right */
+.credits {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  border-top: 1px solid var(--rule);
+}
+.credits-banner {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.credits-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.credits-text h2 a {
+  text-decoration: none;
+}
+.credits-text h2 a:hover {
+  text-decoration: underline;
+}
+.credits-idea {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+@media (max-width: 860px) {
+  .credits {
+    grid-template-columns: 1fr;
+  }
+}
