@@ -1,16 +1,19 @@
 // Forwards the wallet's {func, auth} to OpenZeppelin Channels, adding the API key, which
 // stays on the server. Channels pays fees from a quota tied to that key, so this endpoint
 // only relays the calls the wallet makes: deploying an account through our factory,
-// transferring XLM or USDC, and rotating the key of a Qustody account (checked on-chain to
-// run our account code). Anything else is refused before it reaches Channels.
+// transferring XLM or USDC, and a Qustody account's own calls (rotating its key, adding or
+// revoking a session key), checked on-chain to run our account code. Anything else is
+// refused before it reaches Channels.
 import { Address, Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
 const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
-const FACTORY_ID = 'CCOEE62UULF5DHNI5T7A6IVW3PLMEZAM2BCIOGHWGAFGSQJMM3GZUX2J';
-/** Wasm the factory deploys; only contracts running it may have rotate_key relayed. */
-const ACCOUNT_WASM = 'd0cdec384c8362c4191fc1219c00c7b62887836d1df525fdc6a927c1f992e781';
+const FACTORY_ID = 'CDKDIO5YNHAPAFE5JOJLEDZ26GYZLC2QXPBLD6YH3ZBCZSNXDVUZR5R5';
+/** Wasm the factory deploys; only contracts running it may have their own calls relayed. */
+const ACCOUNT_WASM = '835bd5bde4b3b8d2fc1aa5f8a611d100a09b2cfc0c119e40caaf0e8e8e6a94fd';
+/** Calls a Qustody account makes on itself, all authorized by its main key. */
+const ACCOUNT_CALLS = new Set(['rotate_key', 'add_session', 'revoke_session']);
 const XLM_SAC = Asset.native().contractId(Networks.TESTNET);
 const USDC_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA'; // Circle testnet USDC
 const ALLOWED: Record<string, string> = { [FACTORY_ID]: 'deploy', [XLM_SAC]: 'transfer', [USDC_SAC]: 'transfer' };
@@ -50,7 +53,7 @@ async function allowedCall(funcB64: string): Promise<boolean> {
   const contract = Address.fromScAddress(invoke.contractAddress).toString();
   const name = String(invoke.functionName);
   if (ALLOWED[contract] === name) return true;
-  if (name !== 'rotate_key') return false;
+  if (!ACCOUNT_CALLS.has(name)) return false;
   try {
     const wasm = await new rpc.Server(RPC_URL).getContractWasmByContractId(contract);
     return Buffer.from(hash(wasm)).toString('hex') === ACCOUNT_WASM;
