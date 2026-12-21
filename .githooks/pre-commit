@@ -1,0 +1,15 @@
+#!/bin/sh
+# Refuse the commit if the staged diff adds any term from a private list.
+# The list lives outside the repository so it is never published:
+# ~/.config/qustody/denylist, one extended regex per line, case-insensitive.
+list="${QUSTODY_DENYLIST:-$HOME/.config/qustody/denylist}"
+if [ ! -s "$list" ]; then
+  echo "pre-commit: private list $list is missing; commit refused." >&2
+  exit 1
+fi
+hits=$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -i -E -f "$list" || true)
+names=$(git diff --cached --name-only | grep -i -E -f "$list" || true)
+if [ -n "$hits$names" ]; then
+  echo "pre-commit: the change contains terms from the private list; review it." >&2
+  exit 1
+fi
