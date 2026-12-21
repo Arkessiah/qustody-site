@@ -269,7 +269,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       </main>
 
       <footer className="site-footer">
-        <span>{c.footer.built}</span>
         <span>
           <a href={REPO_URL}>{c.footer.code}</a> · {c.footer.license}
         </span>

@@ -55,7 +55,7 @@ export interface Content {
   who: { title: string; items: { title: string; body: string }[] };
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
-  footer: { built: string; license: string; code: string };
+  footer: { license: string; code: string };
   credits: { kicker: string; hackathon: string; imageAlt: string; idea: string; role: string };
   ui: {
     tour: { open: string; next: string; back: string; skip: string; finish: string };
@@ -254,7 +254,6 @@ const en: Content = {
     role: 'CTO of the Avocate project',
   },
   footer: {
-    built: 'Built for Stellar Hacks: Full Orbit, December 2026.',
     license: 'Apache-2.0',
     code: 'Source code',
   },
@@ -472,7 +471,6 @@ const es: Content = {
     role: 'CTO del proyecto Avocate',
   },
   footer: {
-    built: 'Hecho para Stellar Hacks: Full Orbit, diciembre de 2026.',
     license: 'Apache-2.0',
     code: 'Código fuente',
   },
