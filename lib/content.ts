@@ -8,14 +8,14 @@ export const REPO_URL = 'https://github.com/Arkessiah/qustody';
 export const EXPLORER = 'https://stellar.expert/explorer/testnet';
 
 export const PROOF = {
-  account: 'CCJYG2RBIHANEWQZT2FPXJL47JBNDFP5X36HHBHRUTKGWZ77XQ4DSBZZ',
-  factory: 'CBRHYWZG5ZVTT6DF6HLFLBZKYZN6W2JKBA4WSDT7X3LVMASJ47MKK673',
-  transferTx: '51eef313eded51b7ad8fa4730f4079c1f349c76b6fee80792dcfb54c6b3554dd',
-  channelsTx: 'cc346a8ce1d01abf045d0ab9ff00248ba2fe11d6b856271c48bf0519656e9a8f',
-  createTx: 'ec5b9eebcf3fe537fd9f76cf4b07227b5f5c33d30855517409ce209f31abc76a',
-  instructions: 3_541_123,
-  feeStroops: 17_722,
-  createFeeStroops: 28_927_198,
+  account: 'CBCAU4QLNIEQWLUK2MBDZANTQW7JNQDCNN6P2L6Z7TBGKHXRHO2G35PI',
+  factory: 'CCOEE62UULF5DHNI5T7A6IVW3PLMEZAM2BCIOGHWGAFGSQJMM3GZUX2J',
+  transferTx: 'a10be0f897d86d5de8710e53ed01217377357b85dd65741d1d55fe530d72acea',
+  channelsTx: '669ea210dee2afe1bd9ab1b9eb85e4b546ee807f78bfebd9db3e673b4e28865e',
+  createTx: 'da7ee0c2236f67ea2b46174503bb6a0ab5e29e39234bd9628d34e03a387a387a',
+  instructions: 3_564_925,
+  feeStroops: 17_741,
+  createFeeStroops: 30_697_412,
 };
 
 interface Step {
@@ -127,7 +127,7 @@ const en: Content = {
       { label: 'Transfer authorized only by ML-DSA', value: `${PROOF.transferTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.transferTx}` },
       { label: 'Instructions used, verification included', value: fmt(PROOF.instructions) },
       { label: 'Fee charged for that transfer', value: `${fmt(PROOF.feeStroops)} stroops (${xlm(PROOF.feeStroops)} XLM)` },
-      { label: 'Same transfer through OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
+      { label: 'A USDC transfer relayed by OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
       { label: 'Account created by the factory, no classical signature', value: `${PROOF.createTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.createTx}` },
       { label: 'Cost of creating an account (storage + 120 days of rent)', value: `${xlm(PROOF.createFeeStroops, 2)} XLM` },
     ],
@@ -165,7 +165,8 @@ const en: Content = {
     limitsTitle: 'Limits today',
     holds: [
       'The only authority is the ML-DSA key. There is no admin, owner or recovery address.',
-      'Changing the key or upgrading the code needs a signature from the current ML-DSA key. Upgrades accept plain Wasm only.',
+      'Changing the key or upgrading the code needs a signature from the current ML-DSA key. A new key must also prove it is held, so a rotation cannot lock the account. Upgrades accept plain Wasm only.',
+      'Every signature is bound to the account address: one key holding two accounts cannot have a signature for one replayed on the other.',
       'Accounts are created without any classical signature, at an address derived from the key.',
       'Neither the relayer nor anyone paying fees can move funds.',
     ],
@@ -283,7 +284,7 @@ const es: Content = {
       { label: 'Transferencia autorizada solo con ML-DSA', value: `${PROOF.transferTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.transferTx}` },
       { label: 'Instrucciones usadas, verificación incluida', value: PROOF.instructions.toLocaleString('es-ES') },
       { label: 'Comisión cobrada por esa transferencia', value: `${PROOF.feeStroops.toLocaleString('es-ES')} stroops (${xlm(PROOF.feeStroops).replace('.', ',')} XLM)` },
-      { label: 'La misma transferencia vía OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
+      { label: 'Una transferencia de USDC enviada por OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
       { label: 'Cuenta creada por la factoría, sin firma clásica', value: `${PROOF.createTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.createTx}` },
       { label: 'Coste de crear una cuenta (almacenamiento + 120 días de alquiler)', value: `${xlm(PROOF.createFeeStroops, 2).replace('.', ',')} XLM` },
     ],
@@ -321,7 +322,8 @@ const es: Content = {
     limitsTitle: 'Límites hoy',
     holds: [
       'La única autoridad es la clave ML-DSA. No hay administrador, propietario ni dirección de recuperación.',
-      'Cambiar la clave o actualizar el código exige una firma de la clave ML-DSA actual. Las actualizaciones solo aceptan Wasm.',
+      'Cambiar la clave o actualizar el código exige una firma de la clave ML-DSA actual. La clave nueva también tiene que demostrar que alguien la tiene, así que rotar no puede bloquear la cuenta. Las actualizaciones solo aceptan Wasm.',
+      'Cada firma va atada a la dirección de la cuenta: si una clave controla dos cuentas, la firma para una no se puede repetir en la otra.',
       'Las cuentas se crean sin ninguna firma clásica, en una dirección derivada de la clave.',
       'Ni el relayer ni quien paga las comisiones puede mover fondos.',
     ],
