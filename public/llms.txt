@@ -5,12 +5,14 @@
 ## Pages
 - [Qustody (English)](/en): what it is, how a transfer is signed and verified, measured testnet costs, security model and limits, FAQ.
 - [Qustody (Español)](/es): the same page in Spanish.
-- [Wallet](/app): web wallet on Stellar testnet. Creates an ML-DSA key in the browser, deploys the account through a factory contract and shows every step of each signature.
+- [Wallet](/app): web wallet on Stellar testnet. Creates an ML-DSA key in the browser, deploys the account through a factory contract, sends XLM and USDC, rotates the key, creates and revokes AI-agent session keys, and shows every step of each signature.
+- [Paid API for agents](/api/paid/pq-brief): an x402 resource that costs 0.05 USDC per call on Stellar testnet; returns HTTP 402 with payment requirements until paid.
 
 ## Facts (measured on Stellar testnet, December 2026)
 - ML-DSA-65 public key: 1,952 bytes. Signature: 3,309 bytes. Ed25519 for comparison: 32 and 64 bytes.
-- A transfer authorized only by ML-DSA used 3,564,925 instructions, verification included, and was charged 17,741 stroops (0.0018 XLM).
-- Creating an account through the factory cost 3.07 XLM on testnet, mostly storage for the key and 120 days of rent.
+- A transfer authorized only by ML-DSA used 3,670,655 instructions, verification included, and was charged 17,783 stroops (0.0018 XLM).
+- Creating an account through the factory cost 3.23 XLM on testnet, mostly storage for the key and 120 days of rent.
+- Session keys for AI agents: the owner's main key grants a scope (one asset, cap per payment, budget per window, optional recipients, expiry) that the account enforces in __check_auth; a session can never call the account itself or create contracts. An agent paid an x402 API with its session key through an MCP server; the facilitator was charged 20,021 stroops.
 - The account has no admin, owner or recovery address. Changing its key or code requires its own ML-DSA signature; a new key must also prove it is held. Signatures are bound to the account address.
 - Accounts are deployed by a factory contract without any classical signature; the address is derived from the SHA-256 of the key.
 

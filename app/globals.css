@@ -394,6 +394,42 @@ h2 {
   background: repeating-linear-gradient(90deg, var(--intaglio) 0 2px, var(--intaglio-ink) 2px 4px);
 }
 
+/* Agents: a 2x2 register on a firmer ground */
+.agents-band {
+  background: var(--paper-3);
+  border-top: 2px solid var(--ink);
+}
+.agent-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  margin: 36px 0 24px;
+}
+.agent-points div {
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+}
+.agent-points .n {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--intaglio-ink);
+}
+.agent-points h3 {
+  font-size: var(--step-1);
+  margin: 6px 0 8px;
+}
+.agent-points p {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.agents-band .btn {
+  margin-top: 12px;
+}
+.agents-band .note a {
+  font-family: var(--font-mono), monospace;
+  color: var(--intaglio-ink);
+}
+
 /* Who: rows, not cards */
 .audiences {
   margin-top: 36px;
@@ -546,6 +582,7 @@ footer.site-footer {
   .hero,
   .essay,
   .split,
+  .agent-points,
   .audiences div {
     grid-template-columns: 1fr;
   }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Rosette } from '@/components/Rosette';
-import { CONTENT, EXPLORER, LANGS, PROOF, REPO_URL, type Lang } from '@/lib/content';
+import { CONTENT, EXPLORER, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
 
@@ -49,6 +49,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <nav className="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <a className="section-link" href="#how">{c.nav.how}</a>
           <a className="section-link" href="#proof">{c.nav.proof}</a>
+          <a className="section-link" href="#agents">{c.agents.kicker}</a>
           <a className="section-link" href="#security">{c.nav.security}</a>
           <a className="section-link" href="#faq">{c.nav.faq}</a>
           <span className="lang-switch">
@@ -155,6 +156,29 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="band agents-band" id="agents" aria-labelledby="agents-title">
+          <p className="kicker">{c.agents.kicker}</p>
+          <h2 id="agents-title">{c.agents.title}</h2>
+          <p className="section-lead">{c.agents.lead}</p>
+          <div className="agent-points">
+            {c.agents.points.map((pt, i) => (
+              <div key={pt.title}>
+                <span className="n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{pt.title}</h3>
+                <p>{pt.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="note">
+            {c.agents.tryIt} <a href={PAID_API}>{PAID_API}</a>
+          </p>
+          <p>
+            <a className="btn primary" href="/app">
+              {c.agents.cta}
+            </a>
+          </p>
         </section>
 
         <section className="band tinted" id="who" aria-labelledby="who-title">

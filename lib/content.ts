@@ -8,15 +8,20 @@ export const REPO_URL = 'https://github.com/Arkessiah/qustody';
 export const EXPLORER = 'https://stellar.expert/explorer/testnet';
 
 export const PROOF = {
-  account: 'CBCAU4QLNIEQWLUK2MBDZANTQW7JNQDCNN6P2L6Z7TBGKHXRHO2G35PI',
-  factory: 'CCOEE62UULF5DHNI5T7A6IVW3PLMEZAM2BCIOGHWGAFGSQJMM3GZUX2J',
-  transferTx: 'a10be0f897d86d5de8710e53ed01217377357b85dd65741d1d55fe530d72acea',
-  channelsTx: '669ea210dee2afe1bd9ab1b9eb85e4b546ee807f78bfebd9db3e673b4e28865e',
-  createTx: 'da7ee0c2236f67ea2b46174503bb6a0ab5e29e39234bd9628d34e03a387a387a',
-  instructions: 3_564_925,
-  feeStroops: 17_741,
-  createFeeStroops: 30_697_412,
+  account: 'CCXSIC46HCGTOVFHTBZUJ6S76GDPRKAN6ZBFXU3QRLB3VH5UEXD6XVVG',
+  factory: 'CDKDIO5YNHAPAFE5JOJLEDZ26GYZLC2QXPBLD6YH3ZBCZSNXDVUZR5R5',
+  transferTx: '661d77bef31c06ce4fd9e26f35f3ae8c50a527ea015e10ac1c35a54863bb3e0f',
+  agentPayTx: 'ec720feaacbf67eb99394da3b441f95f7d6fb49eea252040072ae3742307d81b',
+  sessionTx: '5c8580ffde4d24e16864dfb404bf42b8959becf203b4173f34454bf2fd865d8d',
+  revokeTx: '2d91db7d20af07615fede142494818ce0048d117bac8e4e40b2dc0c0e9db6ce3',
+  createTx: '0bc6d49d5083472d272645a67d85196fe96ed675e771661b10ab5a92ea69b74b',
+  instructions: 3_670_655,
+  feeStroops: 17_783,
+  agentFeeStroops: 20_021,
+  createFeeStroops: 32_322_799,
 };
+
+export const PAID_API = '/api/paid/pq-brief';
 
 interface Step {
   n: string;
@@ -43,6 +48,7 @@ export interface Content {
     note: string;
   };
   sizes: { title: string; rows: { label: string; bytes: number; pq?: boolean }[] };
+  agents: { kicker: string; title: string; lead: string; points: { title: string; body: string }[]; tryIt: string; cta: string };
   who: { title: string; items: { title: string; body: string }[] };
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
@@ -127,7 +133,9 @@ const en: Content = {
       { label: 'Transfer authorized only by ML-DSA', value: `${PROOF.transferTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.transferTx}` },
       { label: 'Instructions used, verification included', value: fmt(PROOF.instructions) },
       { label: 'Fee charged for that transfer', value: `${fmt(PROOF.feeStroops)} stroops (${xlm(PROOF.feeStroops)} XLM)` },
-      { label: 'A USDC transfer relayed by OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
+      { label: 'Agent key added from the wallet: 0.5 USDC per payment, 2 per day, one recipient', value: `${PROOF.sessionTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.sessionTx}` },
+      { label: 'An AI agent paying an x402 API with its own post-quantum key', value: `${PROOF.agentPayTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.agentPayTx}` },
+      { label: 'Agent key revoked; its next payment was refused', value: `${PROOF.revokeTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.revokeTx}` },
       { label: 'Account created by the factory, no classical signature', value: `${PROOF.createTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.createTx}` },
       { label: 'Cost of creating an account (storage + 120 days of rent)', value: `${xlm(PROOF.createFeeStroops, 2)} XLM` },
     ],
@@ -142,6 +150,19 @@ const en: Content = {
       { label: 'ML-DSA-65 signature', bytes: 3309, pq: true },
     ],
   },
+  agents: {
+    kicker: 'For AI agents',
+    title: 'Give an agent a key, never your key',
+    lead: 'An agent that pays for APIs needs a key that can spend. Qustody gives it one of its own: post-quantum like the main key, with limits the account enforces itself. You set them, read them in plain words and sign them once.',
+    points: [
+      { title: 'Limits in the contract', body: 'One asset, a cap per payment, a budget per hour, day or week, optional recipients and an expiry. The account checks every call the agent signs against them, not the agent or a server.' },
+      { title: 'Nothing beyond its limits', body: 'An agent key can only move that asset out of the account. It can never call the account itself: no new keys, no larger limits, no rotation, no upgrade.' },
+      { title: 'Pays APIs over x402', body: 'An MCP server holds only the agent key and pays HTTP 402 resources with the standard x402 client. Claude or any MCP client can use it.' },
+      { title: 'Revoked in one signature', body: 'Revoke from the wallet and the next payment is refused, whatever the agent does.' },
+    ],
+    tryIt: 'Paid API for agents to try: 0.05 USDC per call on testnet.',
+    cta: 'Create an agent key',
+  },
   who: {
     title: 'Who it is for',
     items: [
@@ -152,6 +173,10 @@ const en: Content = {
       {
         title: 'Issuers of tokenized assets',
         body: 'Treasury and reserve accounts behind bonds, funds or stablecoins on Stellar, where a stolen key is a market event.',
+      },
+      {
+        title: 'Teams running AI agents',
+        body: 'Agents that buy data, compute or API calls need spending power without holding the treasury key. A session key gives them a budget the account itself enforces.',
       },
       {
         title: 'Long-term treasuries',
@@ -169,10 +194,11 @@ const en: Content = {
       'Every signature is bound to the account address: one key holding two accounts cannot have a signature for one replayed on the other.',
       'Accounts are created without any classical signature, at an address derived from the key.',
       'Neither the relayer nor anyone paying fees can move funds.',
+      'An agent key spends only within the limits its owner signed, and can never change them, the main key or the code.',
     ],
     limits: [
       'Testnet only. The contracts have not been audited.',
-      'One key, no co-signers or spending limits yet.',
+      'One main key, no co-signers. Agent budgets use fixed windows: up to twice the budget across a window boundary.',
       'The wallet keeps the seed in the browser, encrypted with a password. Hardware keys with ML-DSA are not supported yet.',
       'Fees are still paid by a classic account (the relayer). Its key can be replaced; it never holds value.',
     ],
@@ -191,6 +217,10 @@ const en: Content = {
       {
         q: 'What does it cost?',
         a: `On testnet, a transfer cost ${fmt(PROOF.feeStroops)} stroops (${xlm(PROOF.feeStroops)} XLM), verification included. Creating an account cost ${xlm(PROOF.createFeeStroops, 2)} XLM, mostly storage for the 1,952-byte key and its first 120 days of rent.`,
+      },
+      {
+        q: 'Can an AI agent use it safely?',
+        a: `Yes, with its own session key. You set an asset, a cap per payment, a budget per period, optional recipients and an expiry; the account refuses anything outside them, and the agent can never widen them. On testnet, an agent paid an x402 API this way for ${xlm(PROOF.agentFeeStroops)} XLM in network fees, paid by the facilitator.`,
       },
       {
         q: 'What if I lose the device?',
@@ -284,7 +314,9 @@ const es: Content = {
       { label: 'Transferencia autorizada solo con ML-DSA', value: `${PROOF.transferTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.transferTx}` },
       { label: 'Instrucciones usadas, verificación incluida', value: PROOF.instructions.toLocaleString('es-ES') },
       { label: 'Comisión cobrada por esa transferencia', value: `${PROOF.feeStroops.toLocaleString('es-ES')} stroops (${xlm(PROOF.feeStroops).replace('.', ',')} XLM)` },
-      { label: 'Una transferencia de USDC enviada por OpenZeppelin Channels', value: `${PROOF.channelsTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.channelsTx}` },
+      { label: 'Clave de agente creada desde la wallet: 0,5 USDC por pago, 2 al día, un destinatario', value: `${PROOF.sessionTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.sessionTx}` },
+      { label: 'Un agente de IA pagando una API x402 con su propia clave poscuántica', value: `${PROOF.agentPayTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.agentPayTx}` },
+      { label: 'Clave de agente revocada; su siguiente pago se rechazó', value: `${PROOF.revokeTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.revokeTx}` },
       { label: 'Cuenta creada por la factoría, sin firma clásica', value: `${PROOF.createTx.slice(0, 10)}…`, href: `${EXPLORER}/tx/${PROOF.createTx}` },
       { label: 'Coste de crear una cuenta (almacenamiento + 120 días de alquiler)', value: `${xlm(PROOF.createFeeStroops, 2).replace('.', ',')} XLM` },
     ],
@@ -299,6 +331,19 @@ const es: Content = {
       { label: 'Firma ML-DSA-65', bytes: 3309, pq: true },
     ],
   },
+  agents: {
+    kicker: 'Para agentes de IA',
+    title: 'Dale una clave a tu agente, nunca la tuya',
+    lead: 'Un agente que paga APIs necesita una clave que pueda gastar. Qustody le da una propia: poscuántica como la principal y con límites que impone la propia cuenta. Los fijas tú, los lees en palabras claras y los firmas una vez.',
+    points: [
+      { title: 'Límites en el contrato', body: 'Un activo, un máximo por pago, un presupuesto por hora, día o semana, destinatarios opcionales y una caducidad. La cuenta comprueba contra ellos cada llamada que firma el agente; no el agente ni un servidor.' },
+      { title: 'Nada fuera de sus límites', body: 'Una clave de agente solo puede sacar ese activo de la cuenta. Nunca puede llamar a la propia cuenta: ni claves nuevas, ni límites mayores, ni rotación, ni actualización.' },
+      { title: 'Paga APIs con x402', body: 'Un servidor MCP guarda solo la clave del agente y paga recursos HTTP 402 con el cliente estándar de x402. Lo puede usar Claude o cualquier cliente MCP.' },
+      { title: 'Revocada con una firma', body: 'Revócala desde la wallet y el siguiente pago se rechaza, haga lo que haga el agente.' },
+    ],
+    tryIt: 'API de pago para que la prueben los agentes: 0,05 USDC por llamada en testnet.',
+    cta: 'Crear una clave de agente',
+  },
   who: {
     title: 'Para quién es',
     items: [
@@ -309,6 +354,10 @@ const es: Content = {
       {
         title: 'Emisores de activos tokenizados',
         body: 'Cuentas de tesorería y reservas detrás de bonos, fondos o stablecoins en Stellar, donde una clave robada es un suceso de mercado.',
+      },
+      {
+        title: 'Equipos con agentes de IA',
+        body: 'Los agentes que compran datos, cómputo o llamadas a APIs necesitan poder gastar sin tener la clave de la tesorería. Una clave de sesión les da un presupuesto que impone la propia cuenta.',
       },
       {
         title: 'Tesorerías a largo plazo',
@@ -326,10 +375,11 @@ const es: Content = {
       'Cada firma va atada a la dirección de la cuenta: si una clave controla dos cuentas, la firma para una no se puede repetir en la otra.',
       'Las cuentas se crean sin ninguna firma clásica, en una dirección derivada de la clave.',
       'Ni el relayer ni quien paga las comisiones puede mover fondos.',
+      'Una clave de agente solo gasta dentro de los límites que firmó su dueño, y nunca puede cambiarlos, ni la clave principal ni el código.',
     ],
     limits: [
       'Solo testnet. Los contratos no están auditados.',
-      'Una sola clave; todavía sin cofirmantes ni límites de gasto.',
+      'Una sola clave principal, sin cofirmantes. Los presupuestos de agente usan ventanas fijas: hasta el doble en el cambio de ventana.',
       'La wallet guarda la semilla en el navegador, cifrada con contraseña. Aún no admite llaves hardware con ML-DSA.',
       'Las comisiones las sigue pagando una cuenta clásica (el relayer). Su clave se puede sustituir y nunca guarda valor.',
     ],
@@ -348,6 +398,10 @@ const es: Content = {
       {
         q: '¿Cuánto cuesta?',
         a: `En testnet, una transferencia costó ${PROOF.feeStroops.toLocaleString('es-ES')} stroops (${xlm(PROOF.feeStroops).replace('.', ',')} XLM), verificación incluida. Crear una cuenta costó ${xlm(PROOF.createFeeStroops, 2).replace('.', ',')} XLM, sobre todo por guardar la clave de 1952 bytes y sus primeros 120 días de alquiler.`,
+      },
+      {
+        q: '¿Puede usarlo un agente de IA con seguridad?',
+        a: `Sí, con su propia clave de sesión. Fijas un activo, un máximo por pago, un presupuesto por periodo, destinatarios opcionales y una caducidad; la cuenta rechaza todo lo que se salga y el agente nunca puede ampliarlos. En testnet, un agente pagó así una API x402 con ${xlm(PROOF.agentFeeStroops).replace('.', ',')} XLM de comisión de red, pagada por el facilitador.`,
       },
       {
         q: '¿Y si pierdo el dispositivo?',
