@@ -1,14 +1,15 @@
 // Forwards the wallet's {func, auth} to OpenZeppelin Channels, adding the API key, which
 // stays on the server. Channels pays fees from a quota tied to that key, so this endpoint
-// only relays the two calls the wallet makes: deploying an account through our factory and
-// transferring XLM. Anything else is refused before it reaches Channels.
+// only relays the calls the wallet makes: deploying an account through our factory and
+// transferring XLM or USDC. Anything else is refused before it reaches Channels.
 import { Address, Asset, Networks, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
 const FACTORY_ID = 'CBRHYWZG5ZVTT6DF6HLFLBZKYZN6W2JKBA4WSDT7X3LVMASJ47MKK673';
 const XLM_SAC = Asset.native().contractId(Networks.TESTNET);
-const ALLOWED: Record<string, string> = { [FACTORY_ID]: 'deploy', [XLM_SAC]: 'transfer' };
+const USDC_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA'; // Circle testnet USDC
+const ALLOWED: Record<string, string> = { [FACTORY_ID]: 'deploy', [XLM_SAC]: 'transfer', [USDC_SAC]: 'transfer' };
 
 // An ML-DSA-65 auth entry is about 5 KB in base64; 32 KB leaves room without inviting abuse.
 const MAX_BODY_BYTES = 32 * 1024;
@@ -32,7 +33,7 @@ function refuse(status: number, error: string, headers?: HeadersInit) {
   return NextResponse.json({ success: false, error }, { status, headers });
 }
 
-/** Whether `func` invokes one of the two calls we relay. */
+/** Whether `func` invokes one of the calls we relay. */
 function allowedCall(funcB64: string): boolean {
   let fn: xdr.HostFunction;
   try {

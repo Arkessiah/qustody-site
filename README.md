@@ -26,7 +26,7 @@ pnpm build && pnpm start
 scripts/sync-wallet.sh ../qustody
 ```
 
-The wallet sends `{func, auth}` to `/api/relay`, which adds the Channels key and forwards it. The relay accepts only two calls, deploying an account through the Qustody factory and transferring XLM, and limits request size and rate.
+The wallet sends `{func, auth}` to `/api/relay`, which adds the Channels key and forwards it. The relay accepts only deploying an account through the Qustody factory and transferring XLM or USDC, and limits request size and rate.
 
 ## Deploy
 
