@@ -24,6 +24,7 @@ export const PROOF = {
 };
 
 export const PAID_API = '/api/paid/pq-brief';
+export const AUTHOR_GITHUB = 'https://github.com/Arkessiah';
 export const HACKATHON_URL = 'https://dorahacks.io/hackathon/stellar-hacks-full-orbit';
 
 interface Step {
@@ -250,7 +251,7 @@ const en: Content = {
     kicker: 'Built for',
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, the 2026 Year in Review Hackathon',
-    idea: 'An original idea by Antonio Maroto (Arkessiah)',
+    idea: 'An original idea by Antonio Maroto',
     role: 'CTO of the Avocate project',
   },
   footer: {
@@ -467,7 +468,7 @@ const es: Content = {
     kicker: 'Hecho para',
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, el hackathon del resumen de 2026',
-    idea: 'Una idea original de Antonio Maroto (Arkessiah)',
+    idea: 'Una idea original de Antonio Maroto',
     role: 'CTO del proyecto Avocate',
   },
   footer: {
