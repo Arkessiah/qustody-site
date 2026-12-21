@@ -13,7 +13,7 @@
 - ML-DSA-65 public key: 1,952 bytes. Signature: 3,309 bytes. Ed25519 for comparison: 32 and 64 bytes.
 - A transfer authorized only by ML-DSA used 3,670,655 instructions, verification included, and was charged 17,783 stroops (0.0018 XLM).
 - Creating an account through the factory cost 3.23 XLM on testnet, mostly storage for the key and 120 days of rent.
-- Session keys for AI agents: the owner's main key grants a scope (one asset, cap per payment, budget per window, optional recipients, expiry) that the account enforces in __check_auth; a session can never call the account itself or create contracts. An agent paid an x402 API with its session key through an MCP server; the facilitator was charged 20,021 stroops.
+- Session keys for AI agents: the owner's main key grants a scope (one asset, cap per payment, budget per window, optional recipients, expiry) that the account enforces in __check_auth; a session can never call the account itself or create contracts. An agent paid an x402 API with its session key through an MCP server; the facilitator was charged 20,021 stroops. Session-policy refusals are also recorded on the ledger: a payment over budget failed in __check_auth with contract error 7 (tx f5c730215918892b3c24e742de657b4aff0cd473d799a356360c4de13bd8e3a4), and a payment signed before its session was revoked failed with contract error 4 (tx 034a05db03fe4aa43878c7f3484687e6bbabfa731144e48683e57389a886a5f7).
 - The account has no admin, owner or recovery address. Changing its key or code requires its own ML-DSA signature; a new key must also prove it is held. Signatures are bound to the account address.
 - Accounts are deployed by a factory contract without any classical signature; the address is derived from the SHA-256 of the key.
 
