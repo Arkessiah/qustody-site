@@ -248,7 +248,7 @@ const en: Content = {
     ],
   },
   credits: {
-    kicker: 'Built for',
+    kicker: 'Conceived at',
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, the 2026 Year in Review Hackathon',
     idea: 'An original idea by Antonio Maroto',
@@ -465,7 +465,7 @@ const es: Content = {
     ],
   },
   credits: {
-    kicker: 'Hecho para',
+    kicker: 'Concebido en el',
     hackathon: 'Stellar Hacks: Full Orbit',
     imageAlt: 'Stellar Hacks: Full Orbit, el hackathon del resumen de 2026',
     idea: 'Una idea original de Antonio Maroto',
