@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Build the wallet from a checkout of the main repo and copy it into public/app, where the
+# site serves it. The wallet's relay calls go to this site's /api/relay.
+#
+#   scripts/sync-wallet.sh [path-to-qustody-checkout]   (default: ../qustody)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+src="${1:-../qustody}/wallet"
+[ -f "$src/package.json" ] || { echo "no wallet at $src" >&2; exit 1; }
+
+(cd "$src" && pnpm install --frozen-lockfile >/dev/null && VITE_RELAY_PATH=/api/relay pnpm exec vite build --base /app/ --outDir dist-site --emptyOutDir >/dev/null)
+rm -rf public/app
+cp -R "$src/dist-site" public/app
+rm -rf "$src/dist-site"
+echo "wallet synced from $(cd "$src/.." && git rev-parse --short HEAD)"
