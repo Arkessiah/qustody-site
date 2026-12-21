@@ -1,0 +1,18 @@
+# Qustody
+
+> A Stellar smart account whose only key is ML-DSA-65 (FIPS 204, lattice-based). Transfers are authorized by an ML-DSA signature that the account verifies on-chain through the native host function added in Stellar Protocol 30 (CAP-87). Testnet only; contracts not audited.
+
+## Pages
+- [Qustody (English)](/en): what it is, how a transfer is signed and verified, measured testnet costs, security model and limits, FAQ.
+- [Qustody (Español)](/es): the same page in Spanish.
+- [Wallet](/app): web wallet on Stellar testnet. Creates an ML-DSA key in the browser, deploys the account through a factory contract and shows every step of each signature.
+
+## Facts (measured on Stellar testnet, December 2026)
+- ML-DSA-65 public key: 1,952 bytes. Signature: 3,309 bytes. Ed25519 for comparison: 32 and 64 bytes.
+- A transfer authorized only by ML-DSA used 3,541,123 instructions, verification included, and was charged 17,722 stroops (0.0018 XLM).
+- Creating an account through the factory cost 2.89 XLM on testnet, mostly storage for the key and 120 days of rent.
+- The account has no admin, owner or recovery address. Changing its key or code requires its own ML-DSA signature.
+- Accounts are deployed by a factory contract without any classical signature; the address is derived from the SHA-256 of the key.
+
+## Source
+- [Code repository](https://github.com/Arkessiah/qustody): Soroban contracts (Rust), client scripts and the wallet. Apache-2.0.
