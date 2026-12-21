@@ -255,7 +255,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
 
         <section className="band credits" aria-labelledby="credits-title">
           <a className="credits-banner" href={HACKATHON_URL}>
-            <Image src="/full-orbit.jpg" alt={c.credits.imageAlt} width={1200} height={600} sizes="(max-width: 860px) 100vw, 560px" />
+            <Image src="/full-orbit-open.jpg" alt={c.credits.imageAlt} width={1200} height={600} sizes="(max-width: 860px) 100vw, 560px" />
           </a>
           <div className="credits-text">
             <p className="kicker">{c.credits.kicker}</p>
