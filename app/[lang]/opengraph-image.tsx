@@ -20,8 +20,16 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: PAPER, padding: 72, color: INK }}>
-        <div style={{ display: 'flex', fontSize: 40, fontWeight: 700 }}>
-          Q<span style={{ color: ORANGE }}>ustody</span>
+        {/* The wordmark, with the particles parked where the animated logo starts them. */}
+        <div style={{ display: 'flex', alignItems: 'center', fontSize: 48, fontWeight: 700 }}>
+          <div style={{ display: 'flex', position: 'relative', color: ORANGE }}>
+            Q
+            <div style={{ position: 'absolute', left: -12, top: 6, width: 8, height: 8, borderRadius: 4, background: INK }} />
+            <div style={{ position: 'absolute', right: -10, top: 12, width: 8, height: 8, borderRadius: 4, background: INK }} />
+            <div style={{ position: 'absolute', left: 14, bottom: -8, width: 6, height: 6, borderRadius: 3, background: ORANGE }} />
+          </div>
+          <div style={{ width: 3, height: 40, background: INK, margin: '0 16px 0 18px' }} />
+          <div style={{ letterSpacing: 10 }}>USTODY</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 900 }}>{c.hero.title}</div>
