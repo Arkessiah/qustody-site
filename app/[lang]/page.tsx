@@ -88,7 +88,8 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           <figure className="hero-figure">
             <Rosette publicKey={DEMO_KEY_PREFIX} label={c.hero.rosette} />
             <figcaption className="figure-caption">
-              {c.hero.rosette}
+              <span className="caption-long">{c.hero.rosette}</span>
+              <span className="caption-short">{c.hero.rosetteShort}</span>
               <br />
               <a href={`${EXPLORER}/contract/${PROOF.account}`}>
                 {PROOF.account.slice(0, 8)}…{PROOF.account.slice(-8)}

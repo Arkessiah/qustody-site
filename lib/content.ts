@@ -33,7 +33,7 @@ interface Faq {
 export interface Content {
   meta: { title: string; description: string };
   nav: { how: string; proof: string; who: string; security: string; faq: string; code: string; open: string };
-  hero: { kicker: string; title: string; lead: string; cta: string; code: string; rosette: string };
+  hero: { kicker: string; title: string; lead: string; cta: string; code: string; rosette: string; rosetteShort: string };
   problem: { title: string; body: string[]; aside: string };
   how: { title: string; lead: string; steps: Step[] };
   proof: {
@@ -66,6 +66,7 @@ const en: Content = {
     cta: 'Open the wallet',
     code: 'Read the code',
     rosette: "Drawn from the 1,952-byte ML-DSA public key of a live testnet account. Every key draws a different rosette.",
+    rosetteShort: 'Drawn from the ML-DSA key of a live testnet account.',
   },
   problem: {
     title: 'Every Stellar address is a public key',
@@ -221,6 +222,7 @@ const es: Content = {
     cta: 'Abrir la wallet',
     code: 'Ver el código',
     rosette: 'Dibujada a partir de la clave pública ML-DSA, de 1952 bytes, de una cuenta real de testnet. Cada clave dibuja una roseta distinta.',
+    rosetteShort: 'Dibujada con la clave ML-DSA de una cuenta real de testnet.',
   },
   problem: {
     title: 'Cada dirección de Stellar es una clave pública',
