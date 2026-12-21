@@ -999,12 +999,17 @@ footer.site-footer {
 .step-spy .register li[data-active='true']::before {
   background: var(--intaglio);
 }
+/* The number's box is the same in every state, so lighting it never moves the row. */
+.step-spy .register .n {
+  justify-self: start;
+  margin-left: -6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.25s, color 0.25s;
+}
 .step-spy .register li[data-active='true'] .n {
   color: var(--paper);
   background: var(--intaglio-ink);
-  border-radius: 4px;
-  padding: 2px 6px;
-  justify-self: start;
 }
 
 @media (max-width: 520px) {
