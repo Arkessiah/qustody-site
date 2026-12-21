@@ -168,7 +168,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        <section className="band" id="security" aria-labelledby="security-title">
+        <section className="band firm" id="security" aria-labelledby="security-title">
           <h2 id="security-title">{c.security.title}</h2>
           <div className="split">
             <div className="holds">
@@ -190,7 +190,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        <section className="band tinted" id="faq" aria-labelledby="faq-title">
+        <section className="band" id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">{c.faq.title}</h2>
           <div className="faq">
             {c.faq.items.map((f) => (

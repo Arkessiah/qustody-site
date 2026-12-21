@@ -237,6 +237,11 @@ section.band {
 section.band.tinted {
   background: var(--paper-2);
 }
+/* The security ledger is the page's turning point: a firmer ground sets it apart. */
+section.band.firm {
+  background: var(--paper-3);
+  border-top: 2px solid var(--ink);
+}
 h2 {
   font-size: var(--step-2);
   line-height: 1.05;
@@ -283,7 +288,8 @@ h2 {
 }
 .register li {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.4fr) minmax(140px, auto);
+  /* Fixed tracks: every row shares the same column edges. */
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.4fr) 200px;
   gap: 12px 28px;
   padding: 26px 0;
   border-bottom: 1px solid var(--rule);
@@ -306,7 +312,6 @@ h2 {
   font-family: var(--font-mono), monospace;
   font-size: 0.8rem;
   text-align: right;
-  white-space: nowrap;
 }
 
 /* Proof: ledger table */
@@ -314,7 +319,10 @@ h2 {
   width: 100%;
   border-collapse: collapse;
   margin-top: 36px;
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
+}
+.ledger tbody tr:nth-child(odd) {
+  background: oklch(0.93 0.012 230 / 0.55);
 }
 .ledger caption {
   text-align: left;
@@ -333,7 +341,8 @@ h2 {
 .ledger th {
   font-weight: 400;
   color: var(--ink-2);
-  width: 55%;
+  width: 46%;
+  padding-left: 12px;
 }
 .ledger td {
   font-family: var(--font-mono), monospace;
@@ -361,7 +370,7 @@ h2 {
 }
 .bar {
   display: grid;
-  grid-template-columns: minmax(130px, 190px) 1fr 70px;
+  grid-template-columns: minmax(150px, 240px) 1fr 70px;
   gap: 14px;
   align-items: center;
 }
@@ -444,7 +453,6 @@ h2 {
 /* FAQ */
 .faq {
   margin-top: 32px;
-  max-width: 820px;
 }
 .faq details {
   border-top: 1px solid var(--rule);
@@ -529,7 +537,6 @@ footer.site-footer {
   .register .fig {
     grid-column: 2;
     text-align: left;
-    white-space: normal;
   }
 }
 @media (max-width: 860px) {
@@ -542,6 +549,9 @@ footer.site-footer {
   .hero-figure {
     border-left: 0;
     border-top: 1px solid var(--rule);
+  }
+  .rosette {
+    width: min(72%, 420px);
   }
   .margin-note {
     position: static;
