@@ -3,7 +3,7 @@
 // only relays the calls the wallet makes: deploying an account through our factory,
 // transferring XLM or USDC, and rotating the key of a Qustody account (checked on-chain to
 // run our account code). Anything else is refused before it reaches Channels.
-import { Address, Asset, Networks, hash, rpc, xdr } from '@stellar/stellar-sdk';
+import { Address, Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
@@ -59,9 +59,43 @@ async function allowedCall(funcB64: string): Promise<boolean> {
   }
 }
 
+// Channels answers these when it could not take the transaction at all, so sending it
+// ourselves cannot double-spend the signed authorization. WAIT_TIMEOUT is not here: that
+// transaction may already be on its way.
+const FALLBACK_CODES = new Set(['FEE_LIMIT_EXCEEDED', 'POOL_CAPACITY', 'RELAYER_UNAVAILABLE', 'NO_CHANNELS_CONFIGURED']);
+
+/**
+ * Fallback relayer: a testnet account of ours (RELAYER_SECRET) that only pays fees. It
+ * submits the call with the authorization exactly as signed and returns as soon as the
+ * network accepts it; the wallet polls for the result, as it does with Channels.
+ */
+async function submitOurselves(secret: string, func: string, auth: string[]) {
+  const server = new rpc.Server(RPC_URL);
+  const relayer = Keypair.fromSecret(secret);
+  const op = Operation.invokeHostFunction({
+    func: xdr.HostFunction.fromXdr(func, 'base64'),
+    auth: auth.map((a) => xdr.SorobanAuthorizationEntry.fromXdr(a, 'base64')),
+  });
+  const tx = new TransactionBuilder(await server.getAccount(relayer.publicKey()), {
+    fee: BASE_FEE,
+    networkPassphrase: Networks.TESTNET,
+  })
+    .addOperation(op)
+    .setTimeout(30)
+    .build();
+  const sim = await server.simulateTransaction(tx);
+  if (rpc.Api.isSimulationError(sim)) return refuse(400, sim.error);
+  const prepared = rpc.assembleTransaction(tx, sim).build();
+  prepared.sign(relayer);
+  const sent = await server.sendTransaction(prepared);
+  if (sent.status !== 'PENDING') return refuse(502, `fallback relayer: ${sent.status}`);
+  return NextResponse.json({ success: true, data: { hash: sent.hash, status: 'pending', relayer: 'fallback' } });
+}
+
 export async function POST(req: NextRequest) {
   const apiKey = process.env.CHANNELS_API_KEY;
-  if (!apiKey) return refuse(500, 'relay is not configured');
+  const fallbackSecret = process.env.RELAYER_SECRET;
+  if (!apiKey && !fallbackSecret) return refuse(500, 'relay is not configured');
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
   const retryAfter = rateLimited(ip);
@@ -83,16 +117,32 @@ export async function POST(req: NextRequest) {
   if (typeof func !== 'string' || !authOk) return refuse(400, 'expected params.func and params.auth');
   if (!(await allowedCall(func))) return refuse(403, 'call not relayed');
 
+  const signedAuth = auth as string[];
+  if (!apiKey) return submitOurselves(fallbackSecret!, func, signedAuth);
+
   const upstream = await fetch(CHANNELS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({ params: { func, auth } }),
-    signal: AbortSignal.timeout(55_000),
+    signal: AbortSignal.timeout(50_000),
   }).catch(() => null);
+  const text = upstream ? await upstream.text() : '';
+  const code = upstream ? codeOf(text) : null;
+  const channelsDown = !upstream || upstream.status >= 500 || (code !== null && FALLBACK_CODES.has(code));
+  if (channelsDown && fallbackSecret) {
+    console.warn(`relay: Channels unavailable (${upstream?.status ?? 'no answer'} ${code ?? ''}), using the fallback relayer`);
+    return submitOurselves(fallbackSecret, func, signedAuth);
+  }
   if (!upstream) return refuse(502, 'relayer unreachable');
-
-  const text = await upstream.text();
   return new NextResponse(text, { status: upstream.status, headers: { 'Content-Type': 'application/json' } });
+}
+
+function codeOf(text: string): string | null {
+  try {
+    return (JSON.parse(text) as { data?: { code?: string } }).data?.code ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export const maxDuration = 60;
