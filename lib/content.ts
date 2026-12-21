@@ -55,6 +55,14 @@ export interface Content {
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
   footer: { built: string; license: string; code: string };
+  ui: {
+    tour: { open: string; next: string; back: string; skip: string; finish: string };
+    tourSteps: Record<'hero' | 'how' | 'proof' | 'agents' | 'open', { title: string; body: string }>;
+    tips: { open: string; code: string; paid: string; lang: string; tour: string };
+    plug: { agent: string; wallet: string; idle: string; connecting: string; authorizing: string; authorized: string; revoked: string };
+    plugLimits: string[];
+    stepOf: string;
+  };
 }
 
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -110,7 +118,7 @@ const en: Content = {
       {
         n: '04',
         title: 'Signed with ML-DSA',
-        body: 'Your browser signs the payload under the context "qustody/auth/v1", so the same key cannot be tricked into authorizing something else.',
+        body: 'Your browser signs the payload followed by the account address, under the context "qustody/auth/v2". The signature is valid for this account and this purpose only.',
         figure: '3,309 B signature',
       },
       {
@@ -241,6 +249,34 @@ const en: Content = {
     license: 'Apache-2.0',
     code: 'Source code',
   },
+  ui: {
+    tour: { open: 'Tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish' },
+    tourSteps: {
+      hero: { title: 'What Qustody is', body: 'A Stellar account whose only key is ML-DSA, the post-quantum signature in FIPS 204. The rosette is drawn from the live demo account\'s key.' },
+      how: { title: 'How a payment is signed', body: 'Six steps from key to settlement. Each one is marked as you scroll past it.' },
+      proof: { title: 'Proof on the ledger', body: 'Every number links to the testnet transaction it came from, refusals included.' },
+      agents: { title: 'Keys for AI agents', body: 'An agent plugs in with its own key and limits the account enforces. You sign the limits; you can pull the plug.' },
+      open: { title: 'Try it', body: 'The wallet runs in your browser on testnet. It has its own guided tour.' },
+    },
+    tips: {
+      open: 'Opens the testnet wallet in your browser. No install, test money only.',
+      code: 'Contracts, wallet and agent server, Apache-2.0.',
+      paid: 'An HTTP 402 endpoint: agents pay 0.05 USDC per call through x402.',
+      lang: 'Same page in Spanish.',
+      tour: 'A short guided tour of this page.',
+    },
+    plug: {
+      agent: 'Agent',
+      wallet: 'Qustody account',
+      idle: 'Agent waiting',
+      connecting: 'It proposes limits',
+      authorizing: 'Your main key signs them',
+      authorized: 'Connected, within limits',
+      revoked: 'Revoked: plug pulled',
+    },
+    plugLimits: ['≤ 0.5 USDC', '2 / day'],
+    stepOf: 'Step',
+  },
 };
 
 const es: Content = {
@@ -293,7 +329,7 @@ const es: Content = {
       {
         n: '04',
         title: 'Firmado con ML-DSA',
-        body: 'Tu navegador firma el payload con el contexto "qustody/auth/v1", así que no se puede engañar a la misma clave para que autorice otra cosa.',
+        body: 'Tu navegador firma el payload seguido de la dirección de la cuenta, con el contexto "qustody/auth/v2". La firma solo vale para esta cuenta y para este fin.',
         figure: 'firma de 3309 B',
       },
       {
@@ -423,6 +459,34 @@ const es: Content = {
     built: 'Hecho para Stellar Hacks: Full Orbit, diciembre de 2026.',
     license: 'Apache-2.0',
     code: 'Código fuente',
+  },
+  ui: {
+    tour: { open: 'Guía', next: 'Siguiente', back: 'Atrás', skip: 'Saltar', finish: 'Terminar' },
+    tourSteps: {
+      hero: { title: 'Qué es Qustody', body: 'Una cuenta de Stellar cuya única clave es ML-DSA, la firma poscuántica de FIPS 204. La roseta sale de la clave de la cuenta de demo real.' },
+      how: { title: 'Cómo se firma un pago', body: 'Seis pasos de la clave a la liquidación. Cada uno se marca al pasar por él.' },
+      proof: { title: 'Pruebas en el ledger', body: 'Cada cifra enlaza a la transacción de testnet de la que sale, también los rechazos.' },
+      agents: { title: 'Claves para agentes de IA', body: 'Un agente se conecta con su propia clave y límites que aplica la cuenta. Tú firmas los límites y puedes desconectarlo.' },
+      open: { title: 'Pruébalo', body: 'La wallet funciona en tu navegador sobre testnet. Tiene su propia guía.' },
+    },
+    tips: {
+      open: 'Abre la wallet de testnet en tu navegador. Sin instalar nada y con dinero de prueba.',
+      code: 'Contratos, wallet y servidor para agentes, con licencia Apache-2.0.',
+      paid: 'Un endpoint HTTP 402: los agentes pagan 0,05 USDC por llamada con x402.',
+      lang: 'La misma página en inglés.',
+      tour: 'Un recorrido guiado y corto por esta página.',
+    },
+    plug: {
+      agent: 'Agente',
+      wallet: 'Cuenta Qustody',
+      idle: 'Agente esperando',
+      connecting: 'Propone sus límites',
+      authorizing: 'Tu clave principal los firma',
+      authorized: 'Conectado, dentro de límites',
+      revoked: 'Revocado: desconectado',
+    },
+    plugLimits: ['≤ 0,5 USDC', '2 / día'],
+    stepOf: 'Paso',
   },
 };
 

@@ -1,5 +1,10 @@
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
+import { PlugDemo } from '@/components/PlugDemo';
 import { Rosette } from '@/components/Rosette';
+import { SiteChrome } from '@/components/SiteChrome';
+import { StepSpy } from '@/components/StepSpy';
+import { tip } from '@/components/tip';
 import { CONTENT, EXPLORER, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
@@ -44,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       </a>
       <header className="site-header">
         <Link className="brand" href={`/${lang}`}>
-          Q<span>ustody</span>
+          <Logo />
         </Link>
         <nav className="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <a className="section-link" href="#how">{c.nav.how}</a>
@@ -56,13 +61,14 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             {LANGS.map((l, i) => (
               <span key={l}>
                 {i > 0 && ' / '}
-                <Link href={`/${l}`} hrefLang={l} aria-current={l === lang ? 'page' : undefined}>
+                <Link href={`/${l}`} hrefLang={l} aria-current={l === lang ? 'page' : undefined} {...(l === lang ? {} : tip(c.ui.tips.lang))}>
                   {l.toUpperCase()}
                 </Link>
               </span>
             ))}
           </span>
-          <a className="btn compact primary open-link" href="/app">
+          <SiteChrome lang={lang} />
+          <a className="btn compact primary open-link" href="/app" data-tour="open" {...tip(c.ui.tips.open)}>
             {c.nav.open}
           </a>
         </nav>
@@ -73,15 +79,15 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
 
       <main id="main">
         <div className="hero">
-          <div className="hero-copy">
+          <div className="hero-copy" data-tour="hero">
             <p className="kicker">{c.hero.kicker}</p>
             <h1>{c.hero.title}</h1>
             <p className="lead">{c.hero.lead}</p>
             <div className="cta">
-              <a className="btn primary" href="/app">
+              <a className="btn primary" href="/app" {...tip(c.ui.tips.open)}>
                 {c.hero.cta}
               </a>
-              <a className="btn" href={REPO_URL}>
+              <a className="btn" href={REPO_URL} {...tip(c.ui.tips.code)}>
                 {c.hero.code}
               </a>
             </div>
@@ -112,22 +118,28 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         </section>
 
         <section className="band tinted" id="how" aria-labelledby="how-title">
-          <h2 id="how-title">{c.how.title}</h2>
+          <h2 id="how-title" data-tour="how">
+            {c.how.title}
+          </h2>
           <p className="section-lead">{c.how.lead}</p>
-          <ol className="register">
-            {c.how.steps.map((s) => (
-              <li key={s.n}>
-                <span className="n">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                <span className="fig">{s.figure}</span>
-              </li>
-            ))}
-          </ol>
+          <StepSpy>
+            <ol className="register">
+              {c.how.steps.map((s) => (
+                <li key={s.n}>
+                  <span className="n">{s.n}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <span className="fig">{s.figure}</span>
+                </li>
+              ))}
+            </ol>
+          </StepSpy>
         </section>
 
         <section className="band" id="proof" aria-labelledby="proof-title">
-          <h2 id="proof-title">{c.proof.title}</h2>
+          <h2 id="proof-title" data-tour="proof">
+            {c.proof.title}
+          </h2>
           <p className="section-lead">{c.proof.lead}</p>
           <table className="ledger">
             <caption>Stellar testnet · {PROOF.factory.slice(0, 6)}… factory</caption>
@@ -162,6 +174,9 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           <p className="kicker">{c.agents.kicker}</p>
           <h2 id="agents-title">{c.agents.title}</h2>
           <p className="section-lead">{c.agents.lead}</p>
+          <div data-tour="agents">
+            <PlugDemo lang={lang} />
+          </div>
           <div className="agent-points">
             {c.agents.points.map((pt, i) => (
               <div key={pt.title}>
@@ -172,7 +187,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             ))}
           </div>
           <p className="note">
-            {c.agents.tryIt} <a href={PAID_API}>{PAID_API}</a>
+            {c.agents.tryIt}{' '}
+            <a href={PAID_API} {...tip(c.ui.tips.paid)}>
+              {PAID_API}
+            </a>
           </p>
           <p>
             <a className="btn primary" href="/app">
