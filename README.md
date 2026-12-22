@@ -8,7 +8,7 @@ Website and server side of **[Qustody](https://github.com/Arkessiah/qustody)**: 
 |---|---|
 | Website (English and Spanish) | https://qustody-site.vercel.app (`/en`, `/es`) |
 | Wallet, on testnet | https://qustody-site.vercel.app/app |
-| Demo video | *link added on submission day* |
+| Demo video (2:57) | https://vimeo.com/1257469172 |
 | Live testnet status | https://qustody-site.vercel.app/api/heal |
 
 ## What is here

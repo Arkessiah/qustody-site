@@ -36,7 +36,7 @@ export const PROOF = {
 
 export const PAID_API = '/api/paid/pq-brief';
 /** Demo video. Empty until it is published; the "Watch the demo" button only shows once it is set. */
-export const VIDEO_URL = '';
+export const VIDEO_URL = 'https://vimeo.com/1257469172';
 export const AVOCATE_URL = 'https://avocate.io';
 export const AUTHOR_GITHUB = 'https://github.com/Arkessiah';
 export const HACKATHON_URL = 'https://dorahacks.io/hackathon/stellar-hacks-full-orbit';
