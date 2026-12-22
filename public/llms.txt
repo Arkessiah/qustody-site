@@ -1,6 +1,6 @@
 # Qustody
 
-> A Stellar smart account whose only key is ML-DSA-65 (FIPS 204, lattice-based). Transfers are authorized by an ML-DSA signature that the account verifies on-chain through the native host function added in Stellar Protocol 30 (CAP-87). Testnet only; contracts not audited.
+> A Stellar smart account whose only key is ML-DSA-65 (FIPS 204, lattice-based). Transfers are authorized by an ML-DSA signature that the account verifies on-chain through the native host function added in Stellar Protocol 30 (CAP-87). It can also give AI agents post-quantum session keys of their own, with limits the account enforces and the owner can revoke. ML-DSA verification is part of Stellar itself (stage 1 of Stellar's Quantum Preparedness Plan); Qustody is an account contract and wallet built on it. Testnet only; contracts not audited.
 
 ## Pages
 - [Qustody (English)](/en): what it is, how a transfer is signed and verified, measured testnet costs, security model and limits, FAQ.

@@ -78,13 +78,13 @@ const en: Content = {
   meta: {
     title: 'Qustody: post-quantum custody accounts on Stellar',
     description:
-      'A Stellar wallet whose only key is ML-DSA (FIPS 204). Funds move only with a lattice signature verified on-chain. Live on testnet.',
+      'A Stellar wallet whose only key is ML-DSA (FIPS 204), with limited post-quantum keys for AI agents. Verified on-chain. Live on testnet.',
   },
   nav: { how: 'How it works', proof: 'Proof', who: 'Who it is for', security: 'Security', faq: 'FAQ', code: 'Code', open: 'Open the wallet' },
   hero: {
-    kicker: 'Post-quantum custody · Stellar',
+    kicker: 'Post-quantum custody · keys for AI agents · Stellar',
     title: 'Funds only a lattice key can move.',
-    lead: 'Qustody is a Stellar account whose only key is ML-DSA, the signature standard NIST published as FIPS 204. Every transfer is verified on-chain, and no classical key can touch the funds, now or later.',
+    lead: 'Qustody is a Stellar account whose only key is ML-DSA, the signature standard NIST published as FIPS 204. Every transfer is verified on-chain, and no classical key can touch the funds, now or later. AI agents get keys of their own, with limits the account enforces and you can revoke.',
     cta: 'Open the wallet',
     code: 'Read the code',
     watch: 'Watch the demo',
@@ -131,7 +131,7 @@ const en: Content = {
       {
         n: '05',
         title: 'Verified on-chain',
-        body: "The account's __check_auth runs ML-DSA verification as a native Soroban host function, added in Protocol 30 (CAP-87). A wrong key stops the transfer here.",
+        body: "The account's __check_auth runs ML-DSA verification as a native Soroban host function, added in Protocol 30 (CAP-87) as the first stage of Stellar's quantum plan. A wrong key stops the transfer here.",
         figure: `${(PROOF.instructions / 1e6).toFixed(1)}M of 400M instructions`,
       },
       {
@@ -172,7 +172,7 @@ const en: Content = {
   agents: {
     kicker: 'For AI agents',
     title: 'Give an agent a key, never your key',
-    lead: 'An agent that pays for APIs needs a key that can spend. Qustody gives it one of its own: post-quantum like the main key, with limits the account enforces itself. You set them, read them in plain words and sign them once.',
+    lead: 'This is what Qustody adds on top of Stellar. An agent that pays for APIs needs a key that can spend. Qustody gives it one of its own: post-quantum like the main key, with limits the account enforces itself. You set them, read them in plain words and sign them once.',
     points: [
       { title: 'Limits in the contract', body: 'One asset, a cap per payment, a budget per hour, day or week, optional recipients and an expiry. The account checks every call the agent signs against them, not the agent or a server.' },
       { title: 'Nothing beyond its limits', body: 'An agent key can only move that asset out of the account. It can never call the account itself: no new keys, no larger limits, no rotation, no upgrade.' },
@@ -230,6 +230,10 @@ const en: Content = {
         a: 'No. ML-DSA is the lattice signature NIST standardized in FIPS 204 (2024). Qustody uses it as published, through the verification Stellar added to Soroban in Protocol 30 (CAP-87).',
       },
       {
+        q: 'Doesn\'t Stellar already support post-quantum signatures?',
+        a: 'Yes, and Qustody builds on that. Stellar\'s public Quantum Preparedness Plan made ML-DSA verification available to smart accounts in Protocol 30, live on mainnet since late November 2026, and plans post-quantum signers for every account in 2027. Qustody is an account and a wallet on top: ML-DSA as the only authority, and keys for AI agents with limits the account enforces.',
+      },
+      {
         q: 'Why not sign with both Ed25519 and ML-DSA?',
         a: 'Any classical key with power over the account becomes the easier target for a quantum attacker. Qustody gives that power to ML-DSA alone.',
       },
@@ -266,7 +270,7 @@ const en: Content = {
   ui: {
     tour: { open: 'Tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish' },
     tourSteps: {
-      hero: { title: 'What Qustody is', body: 'A Stellar account whose only key is ML-DSA, the post-quantum signature in FIPS 204. The rosette is drawn from the live demo account\'s key.' },
+      hero: { title: 'What Qustody is', body: 'A Stellar account whose only key is ML-DSA, the post-quantum signature in FIPS 204, and that can give AI agents limited keys of their own. The rosette is drawn from the live demo account\'s key.' },
       how: { title: 'How a payment is signed', body: 'Six steps from key to settlement. Each one is marked as you scroll past it.' },
       proof: { title: 'Proof on the ledger', body: 'Every number links to the testnet transaction it came from, refusals included.' },
       agents: { title: 'Keys for AI agents', body: 'An agent plugs in with its own key and limits the account enforces. You sign the limits; you can pull the plug.' },
@@ -297,13 +301,13 @@ const es: Content = {
   meta: {
     title: 'Qustody: cuentas de custodia poscuánticas en Stellar',
     description:
-      'Una wallet de Stellar cuya única clave es ML-DSA (FIPS 204). Los fondos solo se mueven con una firma de retículos verificada en la cadena. En testnet.',
+      'Una wallet de Stellar cuya única clave es ML-DSA (FIPS 204), con claves poscuánticas limitadas para agentes de IA. Verificada en la cadena. En testnet.',
   },
   nav: { how: 'Cómo funciona', proof: 'Pruebas', who: 'Para quién', security: 'Seguridad', faq: 'Preguntas', code: 'Código', open: 'Abrir la wallet' },
   hero: {
-    kicker: 'Custodia poscuántica · Stellar',
+    kicker: 'Custodia poscuántica · claves para agentes de IA · Stellar',
     title: 'Fondos que solo mueve una clave de retículos.',
-    lead: 'Qustody es una cuenta de Stellar cuya única clave es ML-DSA, el estándar de firma que el NIST publicó como FIPS 204. Cada transferencia se verifica en la cadena y ninguna clave clásica puede tocar los fondos, ni hoy ni más adelante.',
+    lead: 'Qustody es una cuenta de Stellar cuya única clave es ML-DSA, el estándar de firma que el NIST publicó como FIPS 204. Cada transferencia se verifica en la cadena y ninguna clave clásica puede tocar los fondos, ni hoy ni más adelante. Los agentes de IA reciben claves propias, con límites que impone la cuenta y que puedes revocar.',
     cta: 'Abrir la wallet',
     code: 'Ver el código',
     watch: 'Ver la demo',
@@ -350,7 +354,7 @@ const es: Content = {
       {
         n: '05',
         title: 'Verificado en la cadena',
-        body: 'El __check_auth de la cuenta ejecuta la verificación ML-DSA como función nativa de Soroban, añadida en el Protocolo 30 (CAP-87). Con otra clave, la transferencia se para aquí.',
+        body: 'El __check_auth de la cuenta ejecuta la verificación ML-DSA como función nativa de Soroban, añadida en el Protocolo 30 (CAP-87) como primera etapa del plan cuántico de Stellar. Con otra clave, la transferencia se para aquí.',
         figure: `${(PROOF.instructions / 1e6).toFixed(1).replace('.', ',')}M de 400M instrucciones`,
       },
       {
@@ -391,7 +395,7 @@ const es: Content = {
   agents: {
     kicker: 'Para agentes de IA',
     title: 'Dale una clave a tu agente, nunca la tuya',
-    lead: 'Un agente que paga APIs necesita una clave que pueda gastar. Qustody le da una propia: poscuántica como la principal y con límites que impone la propia cuenta. Los fijas tú, los lees en palabras claras y los firmas una vez.',
+    lead: 'Esto es lo que Qustody añade sobre Stellar. Un agente que paga APIs necesita una clave que pueda gastar. Qustody le da una propia: poscuántica como la principal y con límites que impone la propia cuenta. Los fijas tú, los lees en palabras claras y los firmas una vez.',
     points: [
       { title: 'Límites en el contrato', body: 'Un activo, un máximo por pago, un presupuesto por hora, día o semana, destinatarios opcionales y una caducidad. La cuenta comprueba contra ellos cada llamada que firma el agente; no el agente ni un servidor.' },
       { title: 'Nada fuera de sus límites', body: 'Una clave de agente solo puede sacar ese activo de la cuenta. Nunca puede llamar a la propia cuenta: ni claves nuevas, ni límites mayores, ni rotación, ni actualización.' },
@@ -449,6 +453,10 @@ const es: Content = {
         a: 'No. ML-DSA es la firma de retículos que el NIST estandarizó en FIPS 204 (2024). Qustody la usa tal como está publicada, mediante la verificación que Stellar añadió a Soroban en el Protocolo 30 (CAP-87).',
       },
       {
+        q: '¿Stellar no admite ya firmas poscuánticas?',
+        a: 'Sí, y Qustody se apoya en ello. El plan público de preparación cuántica de Stellar abrió la verificación ML-DSA a las smart accounts en el Protocolo 30, activo en mainnet desde finales de noviembre de 2026, y prevé firmantes poscuánticos para todas las cuentas en 2027. Qustody es una cuenta y una wallet encima: ML-DSA como única autoridad y claves para agentes de IA con límites que impone la cuenta.',
+      },
+      {
         q: '¿Por qué no firmar con Ed25519 y ML-DSA a la vez?',
         a: 'Cualquier clave clásica con poder sobre la cuenta se convierte en el objetivo fácil de un atacante cuántico. Qustody le da ese poder solo a ML-DSA.',
       },
@@ -485,7 +493,7 @@ const es: Content = {
   ui: {
     tour: { open: 'Guía', next: 'Siguiente', back: 'Atrás', skip: 'Saltar', finish: 'Terminar' },
     tourSteps: {
-      hero: { title: 'Qué es Qustody', body: 'Una cuenta de Stellar cuya única clave es ML-DSA, la firma poscuántica de FIPS 204. La roseta sale de la clave de la cuenta de demo real.' },
+      hero: { title: 'Qué es Qustody', body: 'Una cuenta de Stellar cuya única clave es ML-DSA, la firma poscuántica de FIPS 204, y que puede dar a los agentes de IA claves propias y limitadas. La roseta sale de la clave de la cuenta de demo real.' },
       how: { title: 'Cómo se firma un pago', body: 'Seis pasos de la clave a la liquidación. Cada uno se marca al pasar por él.' },
       proof: { title: 'Pruebas en el ledger', body: 'Cada cifra enlaza a la transacción de testnet de la que sale, también los rechazos.' },
       agents: { title: 'Claves para agentes de IA', body: 'Un agente se conecta con su propia clave y límites que aplica la cuenta. Tú firmas los límites y puedes desconectarlo.' },
