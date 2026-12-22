@@ -6,7 +6,7 @@ import { Rosette } from '@/components/Rosette';
 import { SiteChrome } from '@/components/SiteChrome';
 import { StepSpy } from '@/components/StepSpy';
 import { tip } from '@/components/tip';
-import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, type Lang } from '@/lib/content';
+import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, VIDEO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
 
@@ -91,6 +91,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               <a className="btn" href={REPO_URL} {...tip(c.ui.tips.code)}>
                 {c.hero.code}
               </a>
+              {VIDEO_URL && (
+                <a className="btn" href={VIDEO_URL}>
+                  {c.hero.watch}
+                </a>
+              )}
             </div>
           </div>
           <figure className="hero-figure">

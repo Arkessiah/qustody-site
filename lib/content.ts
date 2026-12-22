@@ -24,6 +24,8 @@ export const PROOF = {
 };
 
 export const PAID_API = '/api/paid/pq-brief';
+/** Demo video. Empty until it is published; the "Watch the demo" button only shows once it is set. */
+export const VIDEO_URL = '';
 export const AVOCATE_URL = 'https://avocate.io';
 export const AUTHOR_GITHUB = 'https://github.com/Arkessiah';
 export const HACKATHON_URL = 'https://dorahacks.io/hackathon/stellar-hacks-full-orbit';
@@ -43,7 +45,7 @@ interface Faq {
 export interface Content {
   meta: { title: string; description: string };
   nav: { how: string; proof: string; who: string; security: string; faq: string; code: string; open: string };
-  hero: { kicker: string; title: string; lead: string; cta: string; code: string; rosette: string; rosetteShort: string };
+  hero: { kicker: string; title: string; lead: string; cta: string; code: string; watch: string; rosette: string; rosetteShort: string };
   problem: { title: string; body: string[]; aside: string };
   how: { title: string; lead: string; steps: Step[] };
   proof: {
@@ -85,6 +87,7 @@ const en: Content = {
     lead: 'Qustody is a Stellar account whose only key is ML-DSA, the signature standard NIST published as FIPS 204. Every transfer is verified on-chain, and no classical key can touch the funds, now or later.',
     cta: 'Open the wallet',
     code: 'Read the code',
+    watch: 'Watch the demo',
     rosette: "Drawn from the 1,952-byte ML-DSA public key of a live testnet account. Every key draws a different rosette.",
     rosetteShort: 'Drawn from the ML-DSA key of a live testnet account.',
   },
@@ -303,6 +306,7 @@ const es: Content = {
     lead: 'Qustody es una cuenta de Stellar cuya única clave es ML-DSA, el estándar de firma que el NIST publicó como FIPS 204. Cada transferencia se verifica en la cadena y ninguna clave clásica puede tocar los fondos, ni hoy ni más adelante.',
     cta: 'Abrir la wallet',
     code: 'Ver el código',
+    watch: 'Ver la demo',
     rosette: 'Dibujada a partir de la clave pública ML-DSA, de 1952 bytes, de una cuenta real de testnet. Cada clave dibuja una roseta distinta.',
     rosetteShort: 'Dibujada con la clave ML-DSA de una cuenta real de testnet.',
   },
