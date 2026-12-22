@@ -24,6 +24,7 @@ import {
   rpc,
   xdr,
 } from '@stellar/stellar-sdk';
+import { relayerSecret } from './relayer';
 import { ACCOUNT_WASM_B64, ACCOUNT_WASM_SHA256, FACTORY_WASM_B64, FACTORY_WASM_SHA256 } from './contracts-wasm';
 
 const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
@@ -69,7 +70,7 @@ export interface StepResult {
 }
 
 function deployerKeypair(): Keypair {
-  const secret = process.env.RELAYER_SECRET;
+  const secret = relayerSecret();
   if (!secret) throw new Error('RELAYER_SECRET is not set');
   return Keypair.fromSecret(secret);
 }

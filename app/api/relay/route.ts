@@ -6,6 +6,7 @@
 // refused before it reaches Channels.
 import { Address, Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
+import { relayerSecret } from '@/lib/relayer';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
 const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
@@ -98,7 +99,7 @@ async function submitOurselves(secret: string, func: string, auth: string[]) {
 
 export async function POST(req: NextRequest) {
   const apiKey = process.env.CHANNELS_API_KEY;
-  const fallbackSecret = process.env.RELAYER_SECRET;
+  const fallbackSecret = relayerSecret();
   if (!apiKey && !fallbackSecret) return refuse(500, 'relay is not configured');
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
