@@ -7,6 +7,17 @@ export type Lang = (typeof LANGS)[number];
 export const REPO_URL = 'https://github.com/Arkessiah/qustody';
 export const EXPLORER = 'https://stellar.expert/explorer/testnet';
 
+/**
+ * What runs now. The factory is deployed by the relayer with a fixed salt, so /api/heal can
+ * redeploy it at this address after a testnet reset (lib/heal.ts). The demo account is the
+ * same ML-DSA key as PROOF.account, deployed through this factory.
+ */
+export const LIVE = {
+  factory: 'CCZ5AZSLQY2ZH47MWBAH3JLFRUFVPYJX5YPSQEEXLEBAIY5QCYJ3GMPI',
+  account: 'CCQKIVIZ76U2GE55K5ESJ227VSRR5CFZIR4EGRXCBX22NDRWEXAF4YFR',
+};
+
+/** Where the measurements below were made (factory v3, before the reset-proof factory of 2026-12-23). */
 export const PROOF = {
   account: 'CCXSIC46HCGTOVFHTBZUJ6S76GDPRKAN6ZBFXU3QRLB3VH5UEXD6XVVG',
   factory: 'CDKDIO5YNHAPAFE5JOJLEDZ26GYZLC2QXPBLD6YH3ZBCZSNXDVUZR5R5',
@@ -59,6 +70,7 @@ export interface Content {
   who: { title: string; items: { title: string; body: string }[] };
   security: { title: string; holds: string[]; limits: string[]; holdsTitle: string; limitsTitle: string };
   faq: { title: string; items: Faq[] };
+  status: { live: string; factory: string; demo: string; restoring: string; unknown: string; note: string };
   footer: { license: string; code: string };
   credits: { kicker: string; hackathon: string; imageAlt: string; idea: string; roleBefore: string; roleAfter: string };
   ui: {
@@ -250,10 +262,22 @@ const en: Content = {
         a: 'The 32-byte recovery seed rebuilds the key, and the account address follows from the key. Without the seed, the account cannot be recovered by anyone.',
       },
       {
+        q: 'What happens if testnet is reset?',
+        a: 'The contracts come back on their own, at the same addresses. The factory is deployed by our relayer account with a fixed salt, and a contract address depends only on those two, so the site redeploys it where it was: when the wallet opens and finds it missing, and in a daily check. Account addresses follow from the factory and the key, so they stay the same too; their balances and agent keys are gone with the reset and have to be set up again. The transactions this page links to are kept in the repository.',
+      },
+      {
         q: 'Can I use it on mainnet?',
         a: 'Not yet. The ML-DSA host functions are on mainnet since Protocol 30, but the contracts need an audit and the wallet needs a production relayer first.',
       },
     ],
+  },
+  status: {
+    live: 'Live on testnet now',
+    factory: 'factory',
+    demo: 'demo account',
+    restoring: 'Testnet was reset: the contracts are being redeployed at the same addresses.',
+    unknown: 'Testnet status unavailable right now.',
+    note: 'If testnet is reset, the site redeploys these contracts at the same addresses on its own.',
   },
   credits: {
     kicker: 'Conceived at',
@@ -473,10 +497,22 @@ const es: Content = {
         a: 'La semilla de recuperación de 32 bytes reconstruye la clave, y la dirección de la cuenta sale de la clave. Sin la semilla, nadie puede recuperar la cuenta.',
       },
       {
+        q: '¿Qué pasa si reinician testnet?',
+        a: 'Los contratos vuelven solos, en las mismas direcciones. La factoría la despliega nuestra cuenta de relayer con una sal fija, y la dirección de un contrato solo depende de esas dos cosas, así que la web la vuelve a desplegar donde estaba: cuando la wallet se abre y no la encuentra, y en una comprobación diaria. Las direcciones de las cuentas salen de la factoría y de la clave, así que tampoco cambian; sus saldos y las claves de agente se pierden con el reinicio y hay que volver a crearlos. Las transacciones que enlaza esta página se guardan en el repositorio.',
+      },
+      {
         q: '¿Se puede usar en mainnet?',
         a: 'Todavía no. Las funciones ML-DSA están en mainnet desde el Protocolo 30, pero antes los contratos necesitan una auditoría y la wallet un relayer de producción.',
       },
     ],
+  },
+  status: {
+    live: 'Activo ahora en testnet',
+    factory: 'factoría',
+    demo: 'cuenta de demo',
+    restoring: 'Testnet se ha reiniciado: los contratos se están volviendo a desplegar en las mismas direcciones.',
+    unknown: 'Ahora mismo no se puede consultar el estado de testnet.',
+    note: 'Si reinician testnet, la web vuelve a desplegar estos contratos sola, en las mismas direcciones.',
   },
   credits: {
     kicker: 'Concebido en el',

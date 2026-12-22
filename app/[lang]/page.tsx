@@ -5,8 +5,9 @@ import { PlugDemo } from '@/components/PlugDemo';
 import { Rosette } from '@/components/Rosette';
 import { SiteChrome } from '@/components/SiteChrome';
 import { StepSpy } from '@/components/StepSpy';
+import { TestnetStatus } from '@/components/TestnetStatus';
 import { tip } from '@/components/tip';
-import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, PAID_API, PROOF, REPO_URL, VIDEO_URL, type Lang } from '@/lib/content';
+import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, LIVE, PAID_API, PROOF, REPO_URL, VIDEO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
 import { SITE_URL } from '@/lib/site';
 
@@ -104,8 +105,8 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               <span className="caption-long">{c.hero.rosette}</span>
               <span className="caption-short">{c.hero.rosetteShort}</span>
               <br />
-              <a href={`${EXPLORER}/contract/${PROOF.account}`}>
-                {PROOF.account.slice(0, 8)}…{PROOF.account.slice(-8)}
+              <a href={`${EXPLORER}/contract/${LIVE.account}`}>
+                {LIVE.account.slice(0, 8)}…{LIVE.account.slice(-8)}
               </a>
             </figcaption>
           </figure>
@@ -159,6 +160,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             </tbody>
           </table>
           <p className="note">{c.proof.note}</p>
+          <TestnetStatus factory={LIVE.factory} account={LIVE.account} explorer={EXPLORER} t={c.status} />
 
           <h3 className="kicker" style={{ marginTop: 48 }}>
             {c.sizes.title}

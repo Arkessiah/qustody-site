@@ -1100,3 +1100,32 @@ button.btn.primary {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Live testnet status (components/TestnetStatus.tsx) ---------------------------- */
+.testnet-status {
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.testnet-status a {
+  color: var(--intaglio-ink);
+}
+.testnet-status .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+.testnet-status .dot.ok {
+  background: var(--pass);
+}
+.testnet-status .dot.wait {
+  background: var(--intaglio);
+}
+.testnet-note {
+  display: block;
+}

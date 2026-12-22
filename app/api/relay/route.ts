@@ -9,7 +9,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
 const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
-const FACTORY_ID = 'CDKDIO5YNHAPAFE5JOJLEDZ26GYZLC2QXPBLD6YH3ZBCZSNXDVUZR5R5';
+/** Same as LIVE.factory in lib/content.ts: redeployed at this address after a reset (lib/heal.ts). */
+const FACTORY_ID = 'CCZ5AZSLQY2ZH47MWBAH3JLFRUFVPYJX5YPSQEEXLEBAIY5QCYJ3GMPI';
 /** Wasm the factory deploys; only contracts running it may have their own calls relayed. */
 const ACCOUNT_WASM = '835bd5bde4b3b8d2fc1aa5f8a611d100a09b2cfc0c119e40caaf0e8e8e6a94fd';
 /** Calls a Qustody account makes on itself, all authorized by its main key. */
