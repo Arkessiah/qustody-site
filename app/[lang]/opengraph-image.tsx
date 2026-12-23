@@ -16,7 +16,10 @@ const INK_2 = '#3a5076'; // --ink-2
 const ORANGE = '#a93800'; // --intaglio-ink
 
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
-  const c = CONTENT[(await params).lang as Lang];
+  const lang = (await params).lang as Lang;
+  const c = CONTENT[lang];
+  // The part Qustody adds goes first: limited keys for agents (ML-DSA verification is Stellar's).
+  const sub = lang === 'es' ? 'Claves limitadas para agentes de IA · ML-DSA · Stellar Protocol 30' : 'Limited keys for AI agents · ML-DSA · Stellar Protocol 30';
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: PAPER, padding: 72, color: INK }}>
@@ -33,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 900 }}>{c.hero.title}</div>
-          <div style={{ fontSize: 30, color: INK_2 }}>ML-DSA-65 · FIPS 204 · Stellar Protocol 30</div>
+          <div style={{ fontSize: 30, color: INK_2 }}>{sub}</div>
         </div>
         <div style={{ display: 'flex', height: 18, width: '100%' }}>
           <div style={{ width: '2%', background: INK_2 }} />
