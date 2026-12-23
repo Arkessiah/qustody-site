@@ -1,25 +1,13 @@
 // Forwards the wallet's {func, auth} to OpenZeppelin Channels, adding the API key, which
-// stays on the server. Channels pays fees from a quota tied to that key, so this endpoint
-// only relays the calls the wallet makes: deploying an account through our factory,
-// transferring XLM or USDC, and a Qustody account's own calls (rotating its key, adding or
-// revoking a session key), checked on-chain to run our account code. Anything else is
+// stays on the server. Only the calls in lib/relay-policy.ts are forwarded; anything else is
 // refused before it reaches Channels.
-import { Address, Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, hash, rpc, xdr } from '@stellar/stellar-sdk';
+import { BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, rpc, xdr } from '@stellar/stellar-sdk';
 import { NextResponse, type NextRequest } from 'next/server';
+import { allowedCall } from '@/lib/relay-policy';
 import { relayerSecret } from '@/lib/relayer';
 
 const CHANNELS_URL = process.env.CHANNELS_URL ?? 'https://channels.openzeppelin.com/testnet';
 const RPC_URL = process.env.RPC_URL ?? 'https://soroban-testnet.stellar.org';
-/** Same as LIVE.factory in lib/content.ts: redeployed at this address after a reset (lib/heal.ts). */
-const FACTORY_ID = 'CCZ5AZSLQY2ZH47MWBAH3JLFRUFVPYJX5YPSQEEXLEBAIY5QCYJ3GMPI';
-/** Wasm the factory deploys; only contracts running it may have their own calls relayed. */
-const ACCOUNT_WASM = '835bd5bde4b3b8d2fc1aa5f8a611d100a09b2cfc0c119e40caaf0e8e8e6a94fd';
-/** Calls a Qustody account makes on itself, all authorized by its main key. */
-const ACCOUNT_CALLS = new Set(['rotate_key', 'add_session', 'revoke_session']);
-const XLM_SAC = Asset.native().contractId(Networks.TESTNET);
-const USDC_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA'; // Circle testnet USDC
-const ALLOWED: Record<string, string> = { [FACTORY_ID]: 'deploy', [XLM_SAC]: 'transfer', [USDC_SAC]: 'transfer' };
-
 // An ML-DSA-65 auth entry is about 5 KB in base64; 32 KB leaves room without inviting abuse.
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_AUTH_ENTRIES = 4;
@@ -40,28 +28,6 @@ function rateLimited(ip: string): number | null {
 
 function refuse(status: number, error: string, headers?: HeadersInit) {
   return NextResponse.json({ success: false, error }, { status, headers });
-}
-
-/** Whether `func` invokes one of the calls we relay. */
-async function allowedCall(funcB64: string): Promise<boolean> {
-  let fn: xdr.HostFunction;
-  try {
-    fn = xdr.HostFunction.fromXdr(funcB64, 'base64');
-  } catch {
-    return false;
-  }
-  const invoke = (fn as unknown as { invokeContract?: { contractAddress: xdr.ScAddress; functionName: unknown } }).invokeContract;
-  if (!invoke) return false;
-  const contract = Address.fromScAddress(invoke.contractAddress).toString();
-  const name = String(invoke.functionName);
-  if (ALLOWED[contract] === name) return true;
-  if (!ACCOUNT_CALLS.has(name)) return false;
-  try {
-    const wasm = await new rpc.Server(RPC_URL).getContractWasmByContractId(contract);
-    return Buffer.from(hash(wasm)).toString('hex') === ACCOUNT_WASM;
-  } catch {
-    return false;
-  }
 }
 
 // Channels answers these when it could not take the transaction at all, so sending it
