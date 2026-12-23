@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             ))}
           </span>
           <SiteChrome lang={lang} />
-          <a className="btn compact primary open-link" href="/app" data-tour="open" {...tip(c.ui.tips.open)}>
+          <a className="btn compact primary open-link" href={`/app?lang=${lang}`} data-tour="open" {...tip(c.ui.tips.open)}>
             {c.nav.open}
           </a>
         </nav>
@@ -86,7 +86,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             <h1>{c.hero.title}</h1>
             <p className="lead">{c.hero.lead}</p>
             <div className="cta">
-              <a className="btn primary" href="/app" {...tip(c.ui.tips.open)}>
+              <a className="btn primary" href={`/app?lang=${lang}`} {...tip(c.ui.tips.open)}>
                 {c.hero.cta}
               </a>
               <a className="btn" href={REPO_URL} {...tip(c.ui.tips.code)}>
@@ -201,7 +201,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             </a>
           </p>
           <p>
-            <a className="btn primary" href="/app">
+            <a className="btn primary" href={`/app?lang=${lang}`}>
               {c.agents.cta}
             </a>
           </p>
@@ -255,7 +255,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
 
         <div className="closing">
           <p>{c.hero.title}</p>
-          <a className="btn" href="/app">
+          <a className="btn" href={`/app?lang=${lang}`}>
             {c.hero.cta}
           </a>
         </div>
