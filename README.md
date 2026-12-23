@@ -1,5 +1,7 @@
 # qustody-site
 
+[![ci](https://github.com/Arkessiah/qustody-site/actions/workflows/ci.yml/badge.svg)](https://github.com/Arkessiah/qustody-site/actions/workflows/ci.yml)
+
 Website and server side of **[Qustody](https://github.com/Arkessiah/qustody)**: post-quantum custody accounts on Stellar, with limited keys for AI agents. Made by **[Arkessiah](https://github.com/Arkessiah)** for Stellar Hacks: Full Orbit (December 2026).
 
 **The project, how to run it, the proofs on testnet and the full write-up are in the [main repository's README](https://github.com/Arkessiah/qustody#readme).** This repository holds only what runs on the web.
@@ -29,7 +31,10 @@ Website and server side of **[Qustody](https://github.com/Arkessiah/qustody)**: 
 pnpm install
 cp .env.example .env.local      # then set CHANNELS_API_KEY
 pnpm build && pnpm start
+pnpm test                        # 16 tests: address derivation, relay policy, secret handling
 ```
+
+CI runs the type check, the tests and the build on every push.
 
 ## Environment
 
