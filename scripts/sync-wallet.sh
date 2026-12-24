@@ -13,4 +13,7 @@ src="${1:-../qustody}/wallet"
 rm -rf public/app
 cp -R "$src/dist-site" public/app
 rm -rf "$src/dist-site"
+# Vercel Web Analytics for the hosted copy only. It is added here rather than in the wallet
+# itself, so the wallet that ./demo.sh serves on localhost does not ask for a script it lacks.
+sed -i.bak 's#</head>#  <script defer src="/_vercel/insights/script.js"></script>\n  </head>#' public/app/index.html && rm public/app/index.html.bak
 echo "wallet synced from $(cd "$src/.." && git rev-parse --short HEAD)"
