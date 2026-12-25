@@ -188,7 +188,7 @@ const en: Content = {
     points: [
       { title: 'Limits in the contract', body: 'One asset, a cap per payment, a budget per hour, day or week, optional recipients and an expiry. The account checks every call the agent signs against them, not the agent or a server.' },
       { title: 'Nothing beyond its limits', body: 'An agent key can only move that asset out of the account. It can never call the account itself: no new keys, no larger limits, no rotation, no upgrade.' },
-      { title: 'Pays APIs over x402', body: 'An MCP server holds only the agent key and pays HTTP 402 resources with the standard x402 client. Claude or any MCP client can use it.' },
+      { title: 'Pays APIs over x402', body: 'An MCP server holds only the agent key and pays HTTP 402 resources with the standard x402 client. Any MCP client can use it.' },
       { title: 'Revoked in one signature', body: 'Revoke from the wallet and the next payment is refused, whatever the agent does.' },
     ],
     tryIt: 'Paid API for agents to try: 0.05 USDC per call on testnet.',
@@ -423,7 +423,7 @@ const es: Content = {
     points: [
       { title: 'Límites en el contrato', body: 'Un activo, un máximo por pago, un presupuesto por hora, día o semana, destinatarios opcionales y una caducidad. La cuenta comprueba contra ellos cada llamada que firma el agente; no el agente ni un servidor.' },
       { title: 'Nada fuera de sus límites', body: 'Una clave de agente solo puede sacar ese activo de la cuenta. Nunca puede llamar a la propia cuenta: ni claves nuevas, ni límites mayores, ni rotación, ni actualización.' },
-      { title: 'Paga APIs con x402', body: 'Un servidor MCP guarda solo la clave del agente y paga recursos HTTP 402 con el cliente estándar de x402. Lo puede usar Claude o cualquier cliente MCP.' },
+      { title: 'Paga APIs con x402', body: 'Un servidor MCP guarda solo la clave del agente y paga recursos HTTP 402 con el cliente estándar de x402. Lo puede usar cualquier cliente MCP.' },
       { title: 'Revocada con una firma', body: 'Revócala desde la wallet y el siguiente pago se rechaza, haga lo que haga el agente.' },
     ],
     tryIt: 'API de pago para que la prueben los agentes: 0,05 USDC por llamada en testnet.',
