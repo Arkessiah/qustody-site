@@ -102,7 +102,7 @@ export function ExposureCheck({ lang }: { lang: Lang }) {
         {state.status === 'done' && (
           <article className="exposure-result">
             <div className="exposure-since">
-              <span className="kicker">{t.result.publicSince}</span>
+              <span className="kicker">{state.summary.masterWeight === 0 ? t.result.onLedgerSince : t.result.publicSince}</span>
               {state.createdAt ? (
                 <>
                   <strong>
@@ -120,6 +120,7 @@ export function ExposureCheck({ lang }: { lang: Lang }) {
                 <span>{t.result.dateUnknown(state.summary.creationLedger.toLocaleString(lang))}</span>
               )}
               <small>{t.result.ageNote}</small>
+              {state.summary.masterWeight === 0 && <small>{t.result.masterOffDate}</small>}
             </div>
 
             <dl className="exposure-facts">
@@ -153,7 +154,12 @@ export function ExposureCheck({ lang }: { lang: Lang }) {
                     {state.summary.balances.map((b) => (
                       <li key={`${b.code}-${b.issuer ?? ''}`}>
                         <span className="mono">{num(b.amount)}</span> {b.code}
-                        {b.issuer && <span className="mono muted"> · {short(b.issuer)}</span>}
+                        {b.issuer && (
+                          <span className="muted">
+                            {' '}
+                            · {t.result.issuedBy} <span className="mono">{short(b.issuer)}</span>
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>

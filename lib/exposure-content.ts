@@ -15,6 +15,9 @@ export type ExposureContent = {
   privacy: string;
   result: {
     publicSince: string;
+    onLedgerSince: string;
+    masterOffDate: string;
+    issuedBy: string;
     ledger: string;
     age: (years: number, days: number) => string;
     ageNote: string;
@@ -52,6 +55,9 @@ export const EXPOSURE: Record<Lang, ExposureContent> = {
     privacy: 'The address goes from your browser to Horizon only. The date comes from Stellar’s public history archive through this site, which receives a ledger number, not the address. Nothing is stored.',
     result: {
       publicSince: 'Public since',
+      onLedgerSince: 'Account on the ledger since',
+      masterOffDate: 'This is the account’s own key, now disabled. The keys that sign for it were added later; their dates are not shown.',
+      issuedBy: 'issued by',
       ledger: 'ledger',
       age: (y, d) => `${y > 0 ? `${y} ${y === 1 ? 'year' : 'years'} and ` : ''}${d} ${d === 1 ? 'day' : 'days'} on the ledger`,
       ageNote: 'Read from the account’s starting sequence number, which encodes the ledger it was created in. An account that bumped its sequence was created earlier than this.',
@@ -101,6 +107,9 @@ export const EXPOSURE: Record<Lang, ExposureContent> = {
     privacy: 'La dirección va de tu navegador a Horizon y a nada más. La fecha sale del archivo histórico público de Stellar a través de esta web, que recibe un número de ledger, no la dirección. No se guarda nada.',
     result: {
       publicSince: 'Pública desde',
+      onLedgerSince: 'Cuenta en el ledger desde',
+      masterOffDate: 'Es la clave propia de la cuenta, hoy desactivada. Las claves que firman por ella se añadieron después; sus fechas no se muestran.',
+      issuedBy: 'emitido por',
       ledger: 'ledger',
       age: (y, d) => `${y > 0 ? `${y} ${y === 1 ? 'año' : 'años'} y ` : ''}${d} ${d === 1 ? 'día' : 'días'} en el ledger`,
       ageNote: 'Sale del número de secuencia inicial de la cuenta, que codifica el ledger en que se creó. Si la cuenta adelantó su secuencia, se creó antes de esta fecha.',

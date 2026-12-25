@@ -17,8 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       canonical: `/${lang}/exposure`,
       languages: { en: '/en/exposure', es: '/es/exposure', 'x-default': '/en/exposure' },
     },
-    openGraph: { type: 'website', url: `/${lang}/exposure`, siteName: 'Qustody', title: meta.title, description: meta.description },
-    twitter: { card: 'summary', title: meta.title, description: meta.description },
+    // Same card as the home page: this route has no image of its own.
+    openGraph: { type: 'website', url: `/${lang}/exposure`, siteName: 'Qustody', title: meta.title, description: meta.description, images: [`/${lang}/opengraph-image`] },
+    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description, images: [`/${lang}/opengraph-image`] },
   };
 }
 
