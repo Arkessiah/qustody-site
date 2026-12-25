@@ -9,6 +9,7 @@ import { TestnetStatus } from '@/components/TestnetStatus';
 import { tip } from '@/components/tip';
 import { AUTHOR_GITHUB, AVOCATE_URL, CONTENT, EXPLORER, HACKATHON_URL, LANGS, LIVE, PAID_API, PROOF, REPO_URL, VIDEO_URL, type Lang } from '@/lib/content';
 import { DEMO_KEY_PREFIX } from '@/lib/demo-key';
+import { EXPOSURE } from '@/lib/exposure-content';
 import { SITE_URL } from '@/lib/site';
 
 const MICROPRINT = 'QUSTODY · ML-DSA-65 · FIPS 204 · CAP-87 · '.repeat(14);
@@ -59,6 +60,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           <a className="section-link" href="#agents">{c.agents.kicker}</a>
           <a className="section-link" href="#security">{c.nav.security}</a>
           <a className="section-link" href="#faq">{c.nav.faq}</a>
+          <Link className="section-link" href={`/${lang}/exposure`}>{EXPOSURE[lang].nav}</Link>
           <span className="lang-switch">
             {LANGS.map((l, i) => (
               <span key={l}>
@@ -119,6 +121,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               {c.problem.body.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
+              <p>
+                <Link href={`/${lang}/exposure`}>
+                  {EXPOSURE[lang].teaser} →
+                </Link>
+              </p>
             </div>
             <p className="margin-note">{c.problem.aside}</p>
           </div>

@@ -1129,3 +1129,143 @@ button.btn.primary {
 .testnet-note {
   display: block;
 }
+
+/* Quantum exposure check (app/[lang]/exposure). */
+.exposure-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: calc(920px + 2 * var(--gutter));
+  padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(56px, 8vw, 112px);
+}
+.exposure-title {
+  font-size: var(--step-2);
+  line-height: 1.1;
+  max-width: 24ch;
+}
+.exposure {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+.exposure-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+}
+.exposure-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.exposure-field input,
+.exposure-field select {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-box);
+  padding: 11px 12px;
+  min-width: 0;
+  width: 100%;
+}
+.exposure-field input:focus-visible,
+.exposure-field select:focus-visible {
+  outline: 2px solid var(--intaglio);
+  outline-offset: 1px;
+}
+.exposure-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+.exposure-error {
+  border-left: 3px solid var(--fail);
+  padding: 8px 14px;
+  max-width: var(--measure);
+}
+.exposure-result {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-box);
+  background: var(--paper-2);
+  padding: clamp(16px, 3vw, 28px);
+}
+.exposure-since {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 3px solid var(--intaglio);
+  padding-left: 16px;
+}
+.exposure-since strong {
+  font-size: var(--step-2);
+  line-height: 1.1;
+  color: var(--intaglio-ink);
+}
+.exposure-since small {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.exposure-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 10px 20px;
+}
+.exposure-facts dt {
+  font-weight: 700;
+}
+.exposure-facts dd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.exposure-keys {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exposure-keys .muted {
+  color: var(--ink-2);
+}
+.exposure-why {
+  max-width: var(--measure);
+}
+.exposure-why em {
+  font-style: normal;
+  color: var(--ink-2);
+}
+.exposure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.exposure-actions .btn,
+.exposure-examples .btn {
+  white-space: normal;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  .exposure-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exposure-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exposure-facts dd {
+    margin-bottom: 8px;
+  }
+}

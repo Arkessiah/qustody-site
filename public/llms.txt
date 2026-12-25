@@ -6,8 +6,9 @@
 - [Qustody (English)](/en): what it is, how a transfer is signed and verified, measured testnet costs, security model and limits, FAQ.
 - [Qustody (Español)](/es): the same page in Spanish.
 - [Wallet](/app): web wallet on Stellar testnet. Creates an ML-DSA key in the browser, deploys the account through a factory contract, sends XLM and USDC, rotates the key, creates and revokes AI-agent session keys, and shows every step of each signature.
+- [Quantum exposure check (English)](/en/exposure) · [Español](/es/exposure): paste a Stellar address to see since when its Ed25519 public key has been on the ledger (creation date read from Stellar's history archive), which keys can sign for the account and its balances. Read-only; mainnet or testnet.
 - [Paid API for agents](/api/paid/pq-brief): an x402 resource that costs 0.05 USDC per call on Stellar testnet; returns HTTP 402 with payment requirements until paid.
-- [Paid report for agents](/api/paid/pq-report): the same, at 1 USDC per call; priced above the demo agent's 0.5 USDC cap, to show an agent refusing a payment its limits do not allow.
+- [Paid report for agents](/api/paid/pq-report): the same, at 1 USDC per call; priced above the demo agent's 0.10 USDC cap, to show an agent refusing a payment its limits do not allow.
 
 ## Facts (measured on Stellar testnet, December 2026)
 - ML-DSA-65 public key: 1,952 bytes. Signature: 3,309 bytes. Ed25519 for comparison: 32 and 64 bytes.
