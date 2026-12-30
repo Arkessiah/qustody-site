@@ -21,11 +21,21 @@ export const FACTS = [
   'Every Stellar G… address is an Ed25519 public key encoded in base32.',
 ];
 
+// The x402.org facilitator refuses any payment whose network fee is above 50,000 stroops, and
+// testnet fees rose past that in late December 2026. Production points X402_FACILITATOR_URL at
+// OpenZeppelin's facilitator instead, which takes the same Channels API key as the relayer.
+function facilitatorAuth() {
+  const { CHANNELS_API_KEY: key } = process.env;
+  if (!key || new URL(FACILITATOR_URL).hostname !== 'channels.openzeppelin.com') return undefined;
+  const headers = { Authorization: `Bearer ${key}` };
+  return async () => ({ verify: headers, settle: headers, supported: headers });
+}
+
 // One resource server per instance; initialize() fetches what the facilitator supports.
 let ready: Promise<x402ResourceServer> | null = null;
 function resourceServer() {
   ready ??= (async () => {
-    const server = new x402ResourceServer(new HTTPFacilitatorClient({ url: FACILITATOR_URL })).register(NETWORK, new ExactStellarScheme());
+    const server = new x402ResourceServer(new HTTPFacilitatorClient({ url: FACILITATOR_URL, createAuthHeaders: facilitatorAuth() })).register(NETWORK, new ExactStellarScheme());
     await server.initialize();
     return server;
   })().catch((e) => {
